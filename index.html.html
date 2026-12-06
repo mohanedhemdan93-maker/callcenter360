@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تحليل أداء المحضرين | عام الكول سنتر المثالي</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f8f5f5;--card:#fff;--tx:#2a1f22;--mu:#6f6266;--bd:#e5dcde;--pr:#7a1f3d;--gt:#2563a8;--gm:#c27a10;--e:#1d9e75;--g:#ef9f27;--w:#e24b4a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#181213;--card:#231a1c;--tx:#f0e9ea;--mu:#b0a0a3;--bd:#3a2c2f;--pr:#d77a96;--gt:#6aa7e8;--gm:#e7a84a}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.6}
+.wrap{max-width:1600px;margin:0 auto;padding:16px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:16px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 18px;border-top:4px solid var(--pr)}
+.logo{display:flex;align-items:center;gap:10px}
+.logo b{display:block;font-size:19px;color:var(--pr)}.logo small{color:var(--mu)}
+.cup{margin-inline-start:auto;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#f6c453,#e8a317);color:#3b2a00;padding:8px 16px;border-radius:30px;font-weight:700;font-size:17px}
+.cup span{font-size:28px}
+h1{font-size:20px;margin:18px 0 8px}
+.drop{display:flex;flex-direction:column;align-items:center;gap:8px;border:2px dashed var(--pr);border-radius:14px;padding:26px 16px;text-align:center;background:var(--card);cursor:pointer;transition:background .2s}
+.drop.on,.drop:hover{background:rgba(29,158,117,.1)}.drop svg{color:var(--pr)}.drop .tt{font-size:17px;font-weight:700}
+.drop .btn{background:var(--pr);color:#fff;padding:8px 22px;border-radius:10px;font-size:14px}
+.drop #st{color:var(--mu);font-size:13px;max-width:100%}.note{color:var(--mu);font-size:13px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+nav button,select{font:inherit;padding:8px 16px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+nav button.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+section{display:none}section.on{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px}
+.card b{display:block;font-size:26px}.card span{color:var(--mu);font-size:13px}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px}
+.box h2{font-size:16px;margin:0 0 10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px}
+.scr{overflow-x:auto}
+table{width:auto;max-width:100%;margin:0 auto;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 10px;text-align:center;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{cursor:pointer;color:var(--pr);font-weight:700;white-space:normal;max-width:120px;line-height:1.3;user-select:none;border-bottom:2px solid var(--pr)}
+.ce{color:var(--e)}.cg{color:var(--g)}.cw{color:var(--w)}
+.ch{height:360px;position:relative}
+[hidden]{display:none!important}
+.g3{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;margin:16px 0}.gm{display:flex;align-items:center}
+.gm button{font:inherit;font-size:16px;font-weight:700;padding:14px 18px;border-radius:12px;border:2px solid var(--pr);background:var(--pr);color:#fff;cursor:pointer}
+.s-t{--gc:var(--gt)}.s-m{--gc:var(--gm)}#home h1{color:var(--pr)}
+.gb2{background:var(--card);background:linear-gradient(180deg,color-mix(in srgb,var(--gc,var(--pr)) 9%,var(--card)),var(--card) 110px);border:1px solid var(--bd);border-top:5px solid var(--gc,var(--pr));border-radius:14px;padding:14px}.gb2 h2{margin:0 0 6px;font-size:19px;color:var(--gc,var(--pr))}
+.bl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.gst{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 10px;color:var(--mu);font-size:13px}.gst b{display:block;font-size:22px;color:var(--gc,var(--pr))}
+.bc{border:1px solid var(--bd);border-inline-start:4px solid var(--gc,var(--pr));border-radius:10px;padding:6px 8px;text-align:center;background:var(--card)}.bc.ce{background:rgba(29,158,117,.12)}.bc.cg{background:rgba(239,159,39,.12)}.bc.cw{background:rgba(226,75,74,.12)}.bc small{display:block;color:var(--mu)}
+.bc button{font:inherit;border:1px solid var(--gc,var(--pr));background:var(--card);color:var(--gc,var(--pr));border-radius:8px;padding:0 14px;margin:4px 3px 0;cursor:pointer;font-size:16px}.bc button:disabled{opacity:.25;cursor:default}
+.gb2 .go{width:100%;margin-top:10px;font:inherit;font-weight:700;padding:10px;border-radius:10px;border:0;background:var(--gc,var(--pr));color:#fff;cursor:pointer}.gb2 .go:disabled{opacity:.4}
+@media (max-width:800px){.g3{grid-template-columns:1fr}.gm{justify-content:center}}
+.tgl{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}.tgl button{font:inherit;padding:7px 16px;border-radius:10px;border:1px solid var(--pr);background:var(--card);color:var(--pr);cursor:pointer}.tgl button.on{background:var(--pr);color:#fff}
+.bar input[type=date]{font:inherit;padding:5px 8px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx)}
+.dg button{font:inherit;border:1px solid var(--pr);color:var(--pr);background:var(--card);border-radius:8px;padding:6px 16px;cursor:pointer}.dg .pgo{background:var(--pr);color:#fff}.pg{margin-inline-start:24px;font-size:14px}.pg label,.dg label{display:block;margin:4px 0}
+.tc{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:14px}
+.tcd{background:var(--card);border:1px solid var(--bd);border-inline-start:5px solid var(--pr);border-radius:12px;padding:12px 16px}
+.tcd small{display:block;color:var(--mu);font-size:13px}.tcd .t{font-size:15px;font-weight:700;color:var(--tx)}.tcd b{display:block;font-size:30px;color:var(--pr);line-height:1.2}
+.tcd i{display:block;height:6px;border-radius:4px;background:var(--bd);margin:6px 0}.tcd u{display:block;height:100%;border-radius:4px;background:var(--pr);text-decoration:none}
+.fm{display:inline-block;background:rgba(122,31,61,.09);padding:1px 10px;border-radius:6px;margin:2px 0}
+.box ul{margin:6px 0 0;padding-inline-start:20px}.box li{margin:5px 0}
+.fr{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:6px 12px;margin-top:6px}.fr label{flex:1}
+.fr button,.bar button{font:inherit;border:1px solid var(--pr);color:var(--pr);background:var(--card);border-radius:8px;padding:5px 14px;cursor:pointer}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}.bar button{background:var(--pr);color:#fff}
+footer{text-align:center;color:var(--mu);font-size:13px;padding:20px 0}
+footer a{color:var(--pr)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="logo">
+  <svg width="54" height="54" viewBox="0 0 54 54" aria-label="شعار الطرشوبي"><circle cx="27" cy="27" r="26" fill="#7a1f3d"/><path d="M23 12h8v11h11v8H31v11h-8V31H12v-8h11z" fill="#fff"/></svg>
+  <div><b>آل عبد اللطيف الطرشوبي</b><small>قطاع الصيدليات · تحليل أداء المحضرين</small></div>
+ </div>
+ <div class="cup"><span>🏆</span>عام الكول سنتر المثالي</div>
+</header>
+
+<h1>رفع الشيتات</h1>
+<label class="drop" id="dz"><input id="fi" type="file" accept=".xlsx,.xls,.csv" multiple hidden>
+ <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+ <span class="tt">اسحب شيت أو أكثر وأفلته هنا</span>
+ <span class="btn">اختيار ملفات Excel</span>
+ <span id="st">لم يتم رفع أي ملف بعد</span></label>
+<div id="fl"></div>
+<div class="bar" id="rg" hidden>فترة التحليل: من <input type="date" id="d1"> إلى <input type="date" id="d2"> <button id="dr">إعادة الضبط</button><span id="rgs" class="note"></span></div>
+<p class="note">يتم استبعاد: ملاحظات، إلغاء_بسبب، إستعجال، والأوردرات التي مدة تحضيرها 15 ثانية أو أقل أو 4 ساعات أو أكثر، والأوردرات بدون نهاية تحضير، والأوردرات التي مدة المراجعة فيها أكبر من 4 ساعات. التقييم لكل أوردر = عمود "مدة التحضير" + عمود "مدة المراجعه" من الشيت (وليس المراجعة 2)، ثم تُحسب النسب لكل فرع. كل الجداول والرسوم تعمل على الأوردرات الصحيحة فقط. الأوردر بدون مراجعة تُحسب مراجعته صفر. التكرار بين الملفات يُحذف حسب المسلسل.</p>
+
+<div id="home" hidden></div>
+<div id="app" hidden>
+<div class="bar" id="sb"></div>
+<div class="bar" id="ex" hidden><button id="bx">⬇ تصدير Excel</button><button id="bp">⬇ تصدير PDF</button><button id="bs">⬇ نسخة HTML بالبيانات</button><label class="note"><input type="checkbox" id="ix" checked> تضمين ورقة الأوردرات المحللة في Excel (تقيلة مع الملفات الكبيرة)</label><span id="exs" class="note"></span></div>
+<nav id="nv"><button class="on" data-t="t1">النتيجة الكلية</button><button data-t="t2">مقارنة الفروع</button><button data-t="t3">أعلى 15 أوردر</button><button data-t="t4">الشيفتات</button><button data-t="t5">مقارنة المحضرين</button><button data-t="t7">التوصيات</button><button data-t="t9">تقارير متنوعة</button><button data-t="t10">تحليلات الفرع الواحد</button><button data-t="t11">مراجعة التلاعبات</button><button data-t="t8">شرح القواعد</button></nav>
+
+<section id="t1" class="on"><div class="note">ارفع شيت للبدء</div></section>
+<section id="t2"><div class="box"><h2>نسبة الممتاز والجيد والضعيف لكل فرع</h2><div class="ch"><canvas id="cv"></canvas></div>
+ <p>الفئات المعروضة: <label style="margin-inline:8px"><input type="checkbox" id="c_e" checked> ممتاز</label><label style="margin-inline:8px"><input type="checkbox" id="c_g" checked> جيد</label><label style="margin-inline:8px"><input type="checkbox" id="c_w" checked> ضعيف</label><span class="note">· الترتيب تلقائي تنازلي حسب أول فئة مختارة</span></p></div>
+ <div class="box"><h2>ترتيب الفروع حسب حجم العمل (عدد الأوردرات المحللة)</h2><div class="ch" id="vw"><canvas id="cv2"></canvas></div></div>
+ <div class="box"><h2>مقارنة الفروع: متوسط وقت التحضير والمراجعة</h2><div class="scr" id="tm"></div><p class="note">الأوردرات الصحيحة فقط (بعد الاستبعاد). الترتيب المبدئي من الأسرع للأبطأ.</p></div></section>
+<section id="t3"><p>الفرع: <select id="b3"></select></p><div class="two"><div class="box"><h2>أعلى 15 مدة تحضير</h2><div class="scr" id="tp"></div></div><div class="box"><h2>أعلى 15 مدة مراجعة</h2><div class="scr" id="tr"></div></div></div></section>
+<section id="t4"><p>الفرع: <select id="b4"></select></p><div class="box"><h2>أداء الشيفتات</h2><div class="scr" id="ts"></div><p class="note">صباحي 8ص–4م · ميديل 4م–12ص · نايت 12ص–8ص (حسب وقت بداية الأوردر)</p></div></section>
+
+<section id="t5"><div class="note">ارفع شيت للبدء</div></section>
+
+<section id="t7"><div class="note">ارفع شيت للبدء</div></section>
+
+<section id="t9"><div class="note">ارفع شيت للبدء</div></section>
+<section id="t10"><div class="note">ارفع شيت للبدء</div></section>
+<section id="t11"><div class="note">ارفع شيت للبدء</div></section>
+<section id="t8">
+<div class="box"><h2>دليل التبويبات</h2><ul>
+<li><b>الصفحة الرئيسية:</b> رفع الشيتات، ومربعان للمجموعتين (فروع التوقيت وفروع المعدل) بأرقام كل مجموعة، وزر لعرض تحليل كل مجموعة وحدها، وزر «مقارنة كل الفروع».</li><li><b>النتيجة الكلية:</b> الفترات المحللة (مع تنبيه عند وجود فراغ أو تداخل)، ومربعات عدد الأوردرات (الكلي، المحلل، المستبعد) وعدد الفروع، والنسب الكلية للممتاز والجيد والضعيف، وأفضل وأقل 5 محضرين وشيفتات وفروع.</li>
+<li><b>مقارنة الفروع:</b> رسم نسب الممتاز والجيد والضعيف لكل فرع (مع اختيار الفئات)، ورسم ترتيب الفروع حسب حجم العمل، وجدول متوسط التحضير والمراجعة.</li>
+<li><b>أعلى 15 أوردر:</b> أبطأ 15 أوردر في التحضير وأبطأ 15 في المراجعة، لفرع واحد أو لكل الفروع.</li>
+<li><b>الشيفتات:</b> نسب الأداء ومتوسطات الأوقات لكل شيفت في كل فرع.</li>
+<li><b>مقارنة المحضرين:</b> جدول واحد للمحضرين (رقمه + فرعه) مع 3 أزرار لاختيار الفئة حسب عدد الأوردرات (الأكثر، المتوسطون، الأقل) سواء معًا أو فئة واحدة، مرتب بنسبة الممتاز تنازليًا، ويمكن تحديد فرع.</li>
+<li><b>التوصيات:</b> توصيات تلقائية لكل فرع حسب بياناته.</li>
+<li><b>تقارير متنوعة:</b> الأوردرات في كل ساعة، وتوزيعها على أيام الفترة، ونسب أنواع الأوردرات، وتحليلات الساعات والأنواع والشيفتات، لكل الفروع أو فرع واحد.</li>
+<li><b>تحليلات الفرع الواحد:</b> كل تحليلات فرع واحد تختاره من أعلى التبويب: مربعات الملخص، رسوم الساعات والأيام، الشيفتات والأنواع والمحضرون، أبطأ الأوردرات، أقل الأوردرات (تحضير ومراجعة وفوق 15 ثانية)، المشبوهة، والتوصيات.</li><li><b>مراجعة التلاعبات:</b> أقل أوردرات التحضير والمراجعة، وأقل أوردرات فوق 15 ثانية تحضيرًا، وعدد الأوردرات المشبوهة لكل محضر وفرع.</li><li><b>أعلى الصفحة:</b> رفع الملفات، وإلغاء علامة ملف لاستبعاده من التحليل أو حذفه، وتحديد فترة التحليل (من / إلى)، وأزرار تصدير Excel وPDF ونسخة HTML بالبيانات.</li></ul></div>
+<div class="box"><h2>1. مصدر البيانات</h2><ul><li>تُقرأ ورقة <b>Orders</b> (أو أول ورقة) من كل ملف Excel، ويُستخدم 9 أعمدة فقط: مسلسل، الفرع، رقم الاوردر، النوع، تاريخ البدايه، رقم المحضر، نهاية التحضير، مدة التحضير، مدة المراجعه.</li><li>عند رفع أكثر من ملف تُدمج الأوردرات ويُحذف التكرار حسب <b>المسلسل</b>. يمكن استبعاد أي ملف من التحليل بإلغاء علامته أو حذفه.</li><li>الفترات المحللة تُحسب من تاريخ البداية: الأيام المتتالية تُجمع في فترة واحدة، وأي يوم بلا أوردرات بين فترتين يُعتبر فراغًا ويظهر له تنبيه، وكذلك التداخل بين الملفات.</li></ul></div>
+<div class="box"><h2>2. قواعد الاستبعاد (لا تدخل تحليل الأداء والتقييم)</h2><ul><li>النوع: ملاحظات، إلغاء_بسبب، إستعجال.</li><li>أوردر بدون تاريخ بداية أو بدون نهاية تحضير.</li><li>مدة التحضير ≤ 15 ثانية (وتُحفظ هذه الأوردرات لتبويب مراجعة التلاعبات فقط).</li><li>مدة التحضير ≥ 4 ساعات.</li><li>مدة المراجعة &gt; 4 ساعات.</li><li>مدة التحضير + مدة المراجعة معًا ≥ 4 ساعات.</li><li>أوردرات خارج فترة التحليل التي تحددها من خانتي «من / إلى» أعلى الصفحة (على أساس تاريخ البداية). الافتراضي كل فترة الملفات، وزر «إعادة الضبط» يرجعها.</li></ul><p class="note">يظهر عدد المستبعد من كل نوع أسفل جداول النتيجة الكلية. استثناءات: رسما الساعات والأيام (وساعة الذروة وأهدأ ساعة) يعدّان كل الأوردرات، وتبويبا «مراجعة التلاعبات» و«تحليلات الفرع الواحد» يشملان الأوردرات المشبوهة (تحضير 15 ثانية أو أقل).</p></div>
+<div class="box"><h2>3. حساب مدة كل أوردر</h2><ul><li>مدة التحضير = عمود <b>مدة التحضير</b> (وإن لم يوجد: نهاية التحضير − تاريخ البداية).</li><li>مدة المراجعة = عمود <b>مدة المراجعه</b> (وليس المراجعة 2). الأوردر بدون مراجعة تُحسب مراجعته صفرًا.</li><li>الإجمالي: <span class="fm">الإجمالي = مدة التحضير + مدة المراجعة</span></li></ul></div>
+<div class="box"><h2>4. تصنيف الأوردر</h2><ul><li class="ce"><b>ممتاز:</b> الإجمالي ≤ 6 دقائق (360 ثانية).</li><li class="cg"><b>جيد:</b> الإجمالي ≤ 9 دقائق (540 ثانية).</li><li class="cw"><b>ضعيف:</b> الإجمالي &gt; 9 دقائق.</li><li>يُصنَّف كل أوردر على حدة أولًا، ثم تُحسب النسب: <span class="fm">نسبة الممتاز % = عدد الأوردرات الممتازة ÷ عدد أوردرات الفرع المحللة × 100</span> (وبنفس الطريقة الجيد والضعيف).</li></ul></div>
+<div class="box"><h2>5. المتوسطات والشيفتات</h2><ul><li><span class="fm">متوسط التحضير = مجموع مدد التحضير ÷ عدد الأوردرات</span>، وبنفس الطريقة متوسط المراجعة ومتوسط (التحضير + المراجعة).</li><li>الشيفت يُحدد من <b>وقت تاريخ البداية</b>: صباحي 8ص–4م، ميديل 4م–12ص، نايت 12ص–8ص.</li><li>وقت البداية يُقرَّب لأقرب ثانية قبل تحديد الساعة والشيفت، فالأوردر الساعة 8:00:00 تمامًا يُحسب صباحيًا. التاريخ (اليوم) يُستخدم فقط لتحديد الفترات المحللة.</li></ul></div>
+<div class="box"><h2>6. الدرجة والترتيب</h2><ul><li><span class="fm">الدرجة = ممتاز % + (جيد % ÷ 2)</span> وتُستخدم لترتيب أفضل وأقل الفروع والشيفتات والمحضرين.</li><li>أفضل 5 فروع / شيفتات وأقلها: بالدرجة، بشرط <b>30 أوردر على الأقل</b> لكل فرع أو شيفت.</li><li>مقارنة المحضرين: يُرتَّبون بعدد الأوردرات ثم يُقسَّمون إلى 3 مجموعات متساوية تقريبًا (الأكثر، المتوسطون، الأقل)، وتُعرض في جدول واحد بأزرار لاختيار فئة أو أكثر، مرتب بنسبة الممتاز تنازليًا.</li><li>أفضل 5 محضرين: بعدد الأوردرات الممتازة ثم إجمالي الأوردرات. أقل 5 محضرين: بأقل درجة بشرط 30 أوردر على الأقل. المحضر مميّز برقمه مع اسم فرعه.</li><li>أعلى 15 أوردر: ترتيب تنازلي بمدة التحضير أو بمدة المراجعة كلٌّ على حدة، ويظهر عمود الفرع بجانب الرقم.</li><li>الترتيب الافتراضي للجداول: الشيفتات والمحضرون بنسبة الممتاز تنازليًا، وجدول متوسط أوقات الفروع بأسرع متوسط (تحضير + مراجعة) أولًا، وجداول النوع والشيفت في «تقارير متنوعة» بعدد الأوردرات. يمكن ترتيب أي عمود بالضغط على عنوانه.</li><li>رسم حجم العمل: ترتيب الفروع تنازليًا بعدد الأوردرات المحللة، والنسبة = أوردرات الفرع ÷ إجمالي الأوردرات المحللة × 100.</li><li>رسم الفروع: يُرتّب تنازليًا حسب أول فئة مختارة (ممتاز ثم جيد ثم ضعيف).</li></ul></div>
+<div class="box"><h2>7. قواعد التوصيات (المقارنة بالمتوسط العام لكل الأوردرات المحللة في النطاق المعروض: كل الفروع أو المجموعة المختارة)</h2><ul><li><b>تقييم الفرع:</b> الدرجة ≥ المتوسط العام + 3 «أعلى من المتوسط»، ≤ المتوسط − 3 «يحتاج تحسين»، وغير ذلك «قريب من المتوسط».</li><li><b>ارتفاع الضعيف:</b> نسبة الضعيف ≥ المتوسط العام + 3 نقاط.</li><li><b>بطء التحضير أو المراجعة:</b> متوسط الفرع &gt; 1.15 × المتوسط العام (والمراجعة أكثر من 20 ثانية).</li><li><b>أضعف شيفت:</b> شيفت (30 أوردر فأكثر) نسبة ضعيفه ≥ المتوسط العام + 3 نقاط.</li><li><b>محضرون يحتاجون متابعة:</b> محضر (20 أوردر فأكثر) نسبة ضعيفه ≥ الأكبر من 15% و1.5 × المتوسط العام (حتى 3 محضرين).</li><li><b>محضرون متميزون:</b> نسبة ممتازهم ≥ المتوسط العام (حتى 2).</li><li><b>أخطاء التحضير:</b> <span class="fm">نسبة الأخطاء = أوردرات النوع «خطأ_تحضير» ÷ أوردرات الفرع × 100</span>. أعلى من الطبيعي إذا ≥ 1.5 × المتوسط العام، وأقل من الطبيعي إذا ≤ 0.5 × المتوسط العام (قد يدل على تهاون في تسجيل الأخطاء). لا تُطبّق على الفروع بأقل من 100 أوردر.</li><li>الفرع بأقل من 100 أوردر يظهر له تنبيه أن نتائجه تقريبية.</li></ul><p class="note">التوصيات استرشادية، وتُبنى على الأرقام فقط دون معرفة الظروف الفعلية في الفرع.</p></div>
+<div class="box"><h2>8. التقارير المتنوعة</h2><ul><li>الساعة تُحدد من <b>وقت تاريخ البداية</b> (من 00 إلى 23).</li><li>رسما الساعات والأيام وساعة الذروة وأهدأ ساعة تعدّ <b>كل الأوردرات</b> في فترة التحليل (والفرع المختار) بما فيها المستبعدة من التقييم. أما نسب الممتاز والجيد والضعيف ونسب الأنواع وأفضل وأضعف ساعة أداء فمن الأوردرات المحللة فقط. الأوردر بدون تاريخ بداية لا يظهر في رسمي الساعات والأيام.</li><li>رسم الأيام: عدد كل الأوردرات (حتى المستبعدة من التقييم) في كل يوم من أيام فترة التحليل (حدود الملفات أو الفترة المحددة)، والأيام بدون أوردرات تظهر بصفر. متوسط اليوم = إجمالي الأوردرات ÷ عدد أيام الفترة.</li><li><span class="fm">نسبة النوع = أوردرات النوع ÷ إجمالي الأوردرات المحللة × 100</span> (لكل الفروع أو لفرع واحد حسب القائمة أعلى التبويب).</li><li>أفضل وأضعف ساعة أداء: بالدرجة (ممتاز % + جيد % ÷ 2) بشرط 30 أوردر على الأقل في الساعة. الأنواع المستبعدة لا تظهر.</li></ul></div>
+<div class="box"><h2>9. مراجعة التلاعبات وتحليلات الفرع الواحد</h2><ul><li>الأوردر <b>المشبوه</b>: مدة تحضيره 15 ثانية أو أقل.</li><li>تبويب المراجعة يعمل على الأوردرات بعد كل قواعد الاستبعاد (الأنواع، الفترة، تحضير 4 ساعات فأكثر، مراجعة أكبر من 4 ساعات، مجموع التحضير والمراجعة 4 ساعات فأكثر، بدون نهاية تحضير) <b>ما عدا قاعدة الـ15 ثانية</b> لأنها محل المراجعة.</li><li>أقل 15 تحضير: الأقل مدة (وعند التساوي الأقدم). أقل 15 مراجعة: للأوردرات التي لها مراجعة فقط. الجدول الثالث: أقل 15 مدة تحضير بشرط أكبر من 15 ثانية.</li><li>ملخص المحضر أو الفرع: <span class="fm">نسبة المشبوه = أوردرات المشبوه ÷ إجمالي أوردراته (بما فيها المشبوه) × 100</span>.</li><li>تحليلات الفرع الواحد: أرقام الفرع المختار فقط؛ رسما الساعات والأيام يعدّان كل أوردرات الفرع، وباقي الأرقام للأوردرات المحللة، والترتيب بالدرجة بين الفروع. وتضم جداول «أقل 15» نفسها الخاصة بتبويب مراجعة التلاعبات لكن للفرع المختار.</li></ul></div>
+<div class="box"><h2>10. المجموعات والصفحة الرئيسية</h2><ul><li>الفروع مقسمة إلى مجموعتين لأن حجم العمل يختلف: <b>فروع التوقيت</b> (أقل 50% من الفروع في عدد الأوردرات المحللة تلقائيًا) و<b>فروع المعدل</b> (الباقي). انقل أي فرع بالسهمين تحته.</li><li>التقسيم يُحفظ في المتصفح ويُحفظ داخل النسخة المحفوظة. الفرع الجديد يوضع تلقائيًا حسب ترتيب حجمه بين الفروع.</li><li>عند دخول مجموعة: كل التبويبات وكل المتوسطات والترتيب والتوصيات تُحسب لفروعها فقط، فالمقارنة بين فروع متقاربة الحجم.</li><li>«مقارنة كل الفروع»: كل الفروع معًا، ويظهر بجانب كل فرع حرف (أ = فروع التوقيت، ب = فروع المعدل).</li><li>مربع المجموعة: <span class="fm">متوسط نسبة الممتاز = أوردرات الممتاز في فروع المجموعة ÷ أوردراتها المحللة × 100</span>.</li><li>أعداد المستبعد وإجمالي الأوردرات تُحسب للمجموعة المعروضة.</li><li>تصدير Excel وPDF والنسخة المحفوظة يعملان على المجموعة المعروضة، واسمها في اسم الملف.</li></ul></div>
+<div class="box"><h2>11. التصدير</h2><ul><li><b>Excel:</b> أوراق الفروع والشيفتات والمحضرين والأوردرات المحللة (اختيارية) والتوصيات والأوردرات حسب الساعة والفترات ومراجعة التلاعبات والمستبعد.</li><li><b>PDF:</b> تظهر نافذة لاختيار التقارير المراد طباعتها (كل تقرير على حدة أو تبويب كامل)، وتُصدَّر كصور فالنص غير قابل للتحديد. تبويب «شرح القواعد» غير مختار افتراضيًا.</li><li><b>نسخة HTML:</b> ملف HTML بنفس الصفحة والبيانات المحللة محفوظة داخله (بعد الاستبعاد وحسب الفترة المحددة وقت التصدير)، يفتح مباشرة بدون رفع الشيتات. يحتوي على الأوردرات المحللة والأوردرات المشبوهة (تحضير 15 ثانية أو أقل) وأعداد كل الأوردرات حسب الفرع واليوم والساعة وأعداد المستبعد، ولا يحتوي على باقي الأوردرات المستبعدة ولا على باقي أعمدة الشيت، ويمكن رفع شيتات جديدة فوقه لبدء تحليل جديد.</li></ul></div>
+</section>
+
+</div>
+<footer>تطوير: Mohaned Hemdan · <a href="mailto:mohanedhemdan93@gmail.com">mohanedhemdan93@gmail.com</a><br>آل عبد اللطيف الطرشوبي / قطاع الصيدليات</footer>
+</div>
+<script>
+const $=s=>document.querySelector(s),EX=new Set(['ملاحظات','إلغاء_بسبب','إستعجال']);
+const SH=['صباحي','ميديل','نايت'];
+let RAW=new Map(),FILES=[],D=[],X={},chart,SNAP=null,ALLA=[],AG=new Map(),RA9=[],SUS=[],RB=[],RAB=[],EXB={},TOT={},DF=[],SF=[],AF=[],SCOPE=null,XF=null,GRP={map:{}};
+try{GRP.map=JSON.parse(localStorage.getItem('ppGrp')||'{}')||{}}catch(e){}
+const GN={t:'فروع التوقيت',m:'فروع المعدل',all:'كل الفروع'},saveGrp=()=>{try{localStorage.setItem('ppGrp',JSON.stringify(GRP.map))}catch(e){}};
+const SN=()=>SNAP?(SNAP.scopeName||'نسخة محفوظة'):(GN[SCOPE]||''),fn=()=>SN().replace(/\s+/g,'_');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ser=v=>{if(v==null||v==='')return null;if(typeof v==='number')return v;if(v instanceof Date)return v/864e5+25569;
+ const m=String(v).match(/(\d+)-(\d+)-(\d+)[ T](\d+):(\d+):(\d+(?:\.\d+)?)/);return m?Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5],+m[6])/864e5+25569:null};
+const fmt=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(x).padStart(2,'0')};
+const pc=v=>v.toFixed(1)+'%',cl=c=>({e:'ممتاز',g:'جيد',w:'ضعيف'}[c]);
+const dts=s=>{const d=new Date(Math.round((s-25569)*864e5));return String(d.getUTCDate()).padStart(2,'0')+'/'+String(d.getUTCMonth()+1).padStart(2,'0')+'/'+d.getUTCFullYear()};
+const dur=(v,fb)=>{if(v==null||v==='')return fb;if(typeof v==='number')return v*86400;const p=String(v).trim().split(':');if(p.length<3)return fb;const r=+p[0]*3600+ +p[1]*60+ +p[2];return isNaN(r)?fb:r};
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+$('#nv').onclick=e=>{const t=e.target.dataset.t;if(!t)return;document.querySelectorAll('nav button,section').forEach(x=>x.classList.remove('on'));e.target.classList.add('on');$('#'+t).classList.add('on');if(t=='t2'){drawChart();drawVol()}if(t=='t9')drawHr();if(t=='t10')drawBr();};
+const dz=$('#dz');
+['dragover','dragenter'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('on')}));
+['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('on')}));
+dz.addEventListener('drop',e=>load(e.dataTransfer.files));
+$('#fi').onchange=async e=>{await load(e.target.files);e.target.value=''};
+
+const NEED=['مسلسل','الفرع','رقم الاوردر','النوع','تاريخ البدايه','رقم المحضر','نهاية التحضير','مدة التحضير','مدة المراجعه'];
+async function load(files){if(SNAP){SNAP=null;FILES=[];RNG={a:null,b:null}}if(SCOPE=='snap')SCOPE=null;
+ const list=[...files],tick=()=>new Promise(r=>setTimeout(r,30));let k=0,warn='';
+ for(const f of list){
+  $('#st').textContent=`جاري قراءة ${f.name} (${++k} من ${list.length}) — قد يستغرق دقيقة للملفات الكبيرة ...`;
+  await tick();
+  try{
+   let wb=XLSX.read(await f.arrayBuffer(),{type:'array'}),ws=wb.Sheets['Orders']||wb.Sheets[wb.SheetNames[0]];
+   let a=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:null});wb=ws=null;
+   const h=(a[0]||[]).map(x=>String(x==null?'':x).trim()),ix=NEED.map(c=>h.indexOf(c));
+   if(ix.includes(-1)){warn='أعمدة ناقصة في '+f.name+': '+NEED.filter((c,i)=>ix[i]<0).join('، ');a=null;continue}
+   const rows=[];for(let i=1;i<a.length;i++){const r=a[i];if(r[ix[0]]==null)continue;const o={};NEED.forEach((c,j)=>o[c]=r[ix[j]]);rows.push(o)}
+   const ds=new Set();rows.forEach(r=>{const s=ser(r['تاريخ البدايه']);if(s!=null)ds.add(Math.floor(Math.round(s*86400)/86400))});
+   a=null;FILES=FILES.filter(x=>x.name!=f.name);FILES.push({name:f.name,rows,on:true,days:[...ds].sort((x,y)=>x-y)});
+  }catch(err){$('#st').textContent='تعذّر قراءة '+f.name;return}
+ }
+ $('#st').textContent='جاري التحليل ...';await tick();
+ analyze();
+ if(warn)$('#st').textContent+=' — '+warn;
+}
+
+function analyze(){
+ if(SNAP){useSnap();return}
+ const ex={type:0,short:0,long:0,open:0,rev:0,sum:0,date:0};RAW=new Map();AG=new Map();SUS=[];EXB={};TOT={};FILES.filter(f=>f.on).forEach(f=>f.rows.forEach(r=>RAW.set(r['مسلسل'],r)));renderFiles();setRange();if(!RAW.size){clearAll();return}D=[];
+ RAW.forEach(r=>{
+  const b0=String(r['الفرع']||'').trim();TOT[b0]=(TOT[b0]||0)+1;const xc=k=>{ex[k]++;const e=EXB[b0]||(EXB[b0]={});e[k]=(e[k]||0)+1};
+  const s0=ser(r['تاريخ البدايه']),y0=s0==null?null:Math.floor(Math.round(s0*86400)/86400);
+  if(y0!=null&&((RNG.a!=null&&y0<RNG.a)||(RNG.b!=null&&y0>RNG.b))){xc('date');return}
+  if(s0!=null){const k=String(r['الفرع']||'').trim()+'|'+y0+'|'+Math.floor(Math.round((s0%1)*86400)%86400/3600);AG.set(k,(AG.get(k)||0)+1)}
+  const type=String(r['النوع']||'').trim();
+  if(EX.has(type)){xc('type');return}
+  const st=ser(r['تاريخ البدايه']),en=ser(r['نهاية التحضير']);
+  if(st==null||en==null){xc('open');return}
+  const pr=dur(r['مدة التحضير'],(en-st)*86400);
+  if(pr<=15){const w0=dur(r['مدة المراجعه'],0);if(pr+w0<14400)SUS.push({br:String(r['الفرع']||'').trim(),pn:r['رقم المحضر'],ord:r['رقم الاوردر']==null?'':String(Math.round(r['رقم الاوردر'])),type,pr,rw:w0,ts:Math.round(st*86400)});xc('short');return}
+  if(pr>=14400){xc('long');return}
+  const rw=dur(r['مدة المراجعه'],0);
+  if(rw>14400){xc('rev');return}
+  if(pr+rw>=14400){xc('sum');return}
+  const t=pr+rw,h=Math.round((st%1)*86400)%86400/3600;
+  D.push({br:String(r['الفرع']||'').trim(),pn:r['رقم المحضر'],ord:r['رقم الاوردر']==null?'':String(Math.round(r['رقم الاوردر'])),type,pr,rw,ts:Math.round(st*86400),
+   c:t<=360?'e':t<=540?'g':'w',dy:Math.floor(Math.round(st*86400)/86400),hr:Math.floor(h),sh:h>=8&&h<16?0:h>=16?1:2});
+ });
+ ALLA=[...AG].map(([k,n])=>{const[b,y,hh]=k.split('|');return{br:b,dy:+y,hr:+hh,n}});X={ex,total:RAW.size};DF=D;SF=SUS;AF=ALLA;XF=X;
+ $('#st').textContent=`تم تحميل ${RAW.size.toLocaleString()} أوردر (بعد حذف التكرار)`;
+ afterAnalyze();
+}
+function afterAnalyze(){ensureGroups();if(SCOPE&&SCOPE!='snap'){applyScope();if(D.length){render();banner();return}}showHome()}
+function ensureGroups(){
+ const vol={};agg(DF,d=>d.br).forEach(o=>vol[o.k]=o.n);AF.forEach(a=>{if(!(a.br in vol))vol[a.br]=0});SF.forEach(d=>{if(!(d.br in vol))vol[d.br]=0});
+ const bs=Object.keys(vol).sort((x,y)=>vol[x]-vol[y]||x.localeCompare(y)),half=Math.floor(bs.length/2);
+ bs.forEach((b,i)=>{if(GRP.map[b]!='t'&&GRP.map[b]!='m')GRP.map[b]=i<half?'t':'m'});saveGrp();return vol}
+function applyScope(){
+ const all=SCOPE=='all',ok=b=>all||GRP.map[b]==SCOPE,mk=b=>b+(GRP.map[b]=='t'?' (أ)':' (ب)');
+ if(all){D=DF.map(d=>({...d,br:mk(d.br)}));SUS=SF.map(d=>({...d,br:mk(d.br)}));ALLA=AF.map(a=>({...a,br:mk(a.br)}))}
+ else{D=DF.filter(d=>ok(d.br));SUS=SF.filter(d=>ok(d.br));ALLA=AF.filter(a=>ok(a.br))}
+ const ex={type:0,short:0,long:0,open:0,rev:0,sum:0,date:0};for(const b in EXB)if(ok(b))for(const k in EXB[b])ex[k]+=EXB[b][k];
+ X={ex,total:Object.keys(TOT).filter(ok).reduce((s,b)=>s+TOT[b],0)}}
+function go(s){SCOPE=s;applyScope();if(!D.length){showHome();return}$('#home').hidden=true;$('#app').hidden=false;render();banner();document.querySelector('#nv button').click()}
+function banner(){
+ const bs=new Set(D.map(d=>d.br)).size;
+ $('#sb').innerHTML=`تعرض الآن: <b>${SN()}</b> — ${bs} فرع`+(SCOPE=='all'?' · <span class="note">أ = فروع التوقيت · ب = فروع المعدل</span>':'')+(SNAP?'':' <button id="hb">رجوع للرئيسية</button>');
+ const b=$('#hb');if(b)b.onclick=showHome}
+function showHome(){
+ SCOPE=null;if(!DF.length&&!AF.length&&!SF.length)return;
+ const vol=ensureGroups(),st={};agg(DF,d=>d.br).forEach(o=>st[o.k]=o);
+ const bs=Object.keys(vol).sort((x,y)=>(vol[y]-vol[x])||x.localeCompare(y)),f=x=>x.toFixed(1);
+ const box=g=>{const l=bs.filter(b=>GRP.map[b]==g),n=l.reduce((s,b)=>s+vol[b],0),e=l.reduce((s,b)=>s+(st[b]?st[b].e:0),0),ge=n?e/n*100:0,cl=b=>!st[b]?'':st[b].pe>=ge+3?'ce':st[b].pe<=ge-3?'cw':'cg';
+  return `<div class="gb2 s-${g}"><h2>${GN[g]}</h2><div class="gst"><span><b>${l.length}</b>عدد الفروع</span><span><b>${n.toLocaleString()}</b>الأوردرات المحللة</span><span><b>${n?f(e/n*100)+'%':'—'}</b>متوسط نسبة الممتاز</span></div>
+  <div class="bl">${l.map(b=>`<div class="bc ${cl(b)}"><b>${esc(b)}</b><small>${vol[b].toLocaleString()} أوردر · ممتاز ${st[b]?f(st[b].pe)+'%':'—'}</small><button data-b="${esc(b)}" data-to="t" ${g=='t'?'disabled':''} title="نقل إلى ${GN.t}">→</button><button data-b="${esc(b)}" data-to="m" ${g=='m'?'disabled':''} title="نقل إلى ${GN.m}">←</button></div>`).join('')}</div>
+  <button class="go" data-s="${g}" ${l.length?'':'disabled'}>عرض تحليل ${GN[g]}</button></div>`};
+ $('#app').hidden=true;$('#home').hidden=false;
+ $('#home').innerHTML=`<h1>الصفحة الرئيسية</h1><p class="note">تم توزيع الفروع تلقائيًا: أقل 50% من الفروع في حجم العمل في «${GN.t}» والباقي في «${GN.m}». انقل أي فرع بالسهمين تحته، ويُحفظ التقسيم في المتصفح. اختر مجموعة لعرض تحليلها وحدها، أو قارن كل الفروع. لون كل فرع: أخضر = نسبة ممتازه أعلى من متوسط مجموعته بـ3 نقاط أو أكثر، أصفر = قريب منه، أحمر = أقل منه بـ3 نقاط أو أكثر.</p><div class="g3">${box('t')}<div class="gm"><button data-s="all">مقارنة كل الفروع</button></div>${box('m')}</div>`;
+ $('#home').onclick=e=>{const t=e.target;if(t.dataset.to){GRP.map[t.dataset.b]=t.dataset.to;saveGrp();showHome()}else if(t.dataset.s)go(t.dataset.s)}}
+function render(){
+ const brs=[...new Set(D.map(d=>d.br))].sort();
+ ['#b3','#b4'].forEach(s=>$(s).innerHTML='<option value="">كل الفروع</option>'+brs.map(b=>`<option>${b}</option>`).join(''));
+ t1();drawChart();drawVol();t3();t4();t5();t6();t7();t9();t10();t11();rgInfo();$('#ex').hidden=false;$('#ix').checked=D.length<=100000;
+}
+function useSnap(){
+ const s=SNAP;
+ FILES=s.files.map(f=>({name:f.name,rows:[],n:f.n,on:true,days:f.days,snap:true}));RAW=new Map();
+ D=s.rows.map(r=>({br:s.br[r[0]],pn:r[1],ord:r[2],type:s.ty[r[3]],pr:r[4],rw:r[5],c:r[6],sh:r[7],hr:r[8],dy:r[9],ts:r[10]}));
+ SUS=(s.sus||[]).map(r=>({br:s.br[r[0]],pn:r[1],ord:r[2],type:s.ty[r[3]],pr:r[4],rw:r[5],ts:r[6]}));
+ ALLA=s.all?s.all.map(r=>({br:s.br[r[0]],dy:r[1],hr:r[2],n:r[3]})):(()=>{const m=new Map();D.forEach(d=>{const k=d.br+'|'+d.dy+'|'+d.hr;m.set(k,(m.get(k)||0)+1)});return[...m].map(([k,n])=>{const[b,y,hh]=k.split('|');return{br:b,dy:+y,hr:+hh,n}})})();
+ SCOPE='snap';X={ex:s.ex,total:s.total};RNG=s.rng||{a:null,b:null};renderFiles();$('#rg').hidden=true;
+ render();banner();$('#home').hidden=true;$('#app').hidden=false;
+ $('#st').textContent=`نسخة محفوظة بتاريخ ${new Date(s.at).toLocaleDateString('ar-EG')} — ${D.length.toLocaleString()} أوردر محلل`+(RNG.a!=null||RNG.b!=null?' — '+$('#rgs').textContent:'')+'. ارفع شيتات جديدة لبدء تحليل جديد.';
+}
+
+const agg=(rows,kf)=>{const m=new Map();rows.forEach(d=>{const k=kf(d);let o=m.get(k);if(!o)m.set(k,o={k,n:0,e:0,g:0,w:0,sp:0,sr:0});o.n++;o[d.c]++;o.sp+=d.pr;o.sr+=d.rw});
+ return[...m.values()].map(o=>({...o,pe:o.e/o.n*100,pg:o.g/o.n*100,pw:o.w/o.n*100,score:(o.e+.5*o.g)/o.n*100,ap:o.sp/o.n,ar:o.sr/o.n}))};
+
+function tbl(el,cols,rows,k0){
+ let sk=k0||null,asc=false;
+ const draw=()=>{const r=[...rows];if(sk!=null)r.sort((a,b)=>(a[sk]>b[sk]?1:a[sk]<b[sk]?-1:0)*(asc?1:-1));
+  el.innerHTML='<table><thead><tr>'+cols.map(c=>`<th data-k="${c.k}">${c.t}${sk==c.k?(asc?' ▲':' ▼'):''}</th>`).join('')+'</tr></thead><tbody>'+
+  (r.map(x=>'<tr>'+cols.map(c=>`<td class="${c.c||''}">${c.f?c.f(x[c.k],x):x[c.k]}</td>`).join('')+'</tr>').join('')||'<tr><td>لا توجد بيانات</td></tr>')+'</tbody></table>';
+  el.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sk==k)asc=!asc;else{sk=k;asc=false}draw()})};
+ draw()};
+const P=[{k:'pe',t:'ممتاز',c:'ce',f:pc},{k:'pg',t:'جيد',c:'cg',f:pc},{k:'pw',t:'ضعيف',c:'cw',f:pc}];
+
+function t1(){
+ const n=D.length,e=D.filter(d=>d.c=='e').length,g=D.filter(d=>d.c=='g').length,w=n-e-g,nb=new Set(D.map(d=>d.br)).size;
+ const exn=Object.values(X.ex).reduce((a,b)=>a+b,0);
+ $('#t1').innerHTML=`<div class="cards"><div class="card"><b>${X.total.toLocaleString()}</b><span>عدد الأوردرات الكلي</span></div><div class="card"><b>${n.toLocaleString()}</b><span>أوردر تم تحليله</span></div><div class="card"><b>${nb}</b><span>عدد الفروع</span></div><div class="card"><b>${exn.toLocaleString()}</b><span>أوردر مستبعد</span></div>
+ <div class="card"><b class="ce">${pc(e/n*100)}</b><span>ممتاز</span></div><div class="card"><b class="cg">${pc(g/n*100)}</b><span>جيد</span></div><div class="card"><b class="cw">${pc(w/n*100)}</b><span>ضعيف</span></div></div>
+ ${perBox()}<h1>الأعلى أداءً</h1><div class="box"><h2>أفضل 5 محضرين إنتاجية</h2><div class="scr" id="a1"></div><p class="note">الترتيب بعدد الأوردرات الممتازة ثم إجمالي الأوردرات. المحضر مميز بالرقم + الفرع.</p></div>
+ <div class="two"><div class="box"><h2>أفضل 5 شيفتات</h2><div class="scr" id="a2"></div></div><div class="box"><h2>أفضل 5 فروع</h2><div class="scr" id="a3"></div></div></div>
+ <h1>الأقل أداءً</h1><div class="box"><h2>أقل 5 محضرين أداءً</h2><div class="scr" id="a4"></div></div><div class="two"><div class="box"><h2>أقل 5 شيفتات</h2><div class="scr" id="a5"></div></div><div class="box"><h2>أقل 5 فروع</h2><div class="scr" id="a6"></div></div></div><p class="note">ترتيب أفضل المحضرين بعدد الأوردرات الممتازة. أما ترتيب الفروع والشيفتات (الأفضل والأقل) والمحضرين الأقل أداءً فبالدرجة = ممتاز% + نصف جيد%، بشرط 30 أوردر على الأقل. المستبعد: أنواع ${X.ex.type} · تحضير ≤15ث ${X.ex.short} · تحضير ≥4س ${X.ex.long} · بدون نهاية تحضير ${X.ex.open} · مراجعة >4س ${X.ex.rev} · تحضير+مراجعة ≥4س ${X.ex.sum||0} · خارج الفترة المحددة ${X.ex.date}.</p>`;
+ const top=(a,l)=>a.sort((x,y)=>y.score-x.score||y.n-x.n).slice(0,l).map((o,i)=>({...o,i:i+1}));
+ const low=(a,l)=>a.sort((x,y)=>x.score-y.score||y.n-x.n).slice(0,l).map((o,i)=>({...o,i:i+1}));
+ const pr=agg(D,d=>d.br+'|'+d.pn).map(o=>{const[b,p]=o.k.split('|');return{...o,b,p}}).sort((x,y)=>y.e-x.e||y.n-x.n).slice(0,5).map((o,i)=>({...o,i:i+1}));
+ tbl($('#a1'),[{k:'i',t:'المركز'},{k:'p',t:'رقم المحضر'},{k:'b',t:'الفرع'},{k:'n',t:'الأوردرات'},{k:'e',t:'ممتاز (عدد)',c:'ce'},...P,{k:'ap',t:'متوسط التحضير',f:fmt},{k:'ar',t:'متوسط المراجعة',f:fmt}],pr);
+ const sh=top(agg(D,d=>d.br+'|'+SH[d.sh]).filter(o=>o.n>=30).map(o=>{const[b,s]=o.k.split('|');return{...o,b,s}}),5);
+ tbl($('#a2'),[{k:'i',t:'المركز'},{k:'b',t:'الفرع'},{k:'s',t:'الشيفت'},...P,{k:'n',t:'الأوردرات'}],sh);
+ const br=top(agg(D,d=>d.br).filter(o=>o.n>=30),5);
+ tbl($('#a3'),[{k:'i',t:'المركز'},{k:'k',t:'الفرع'},...P,{k:'n',t:'الأوردرات'}],br);
+ const pa=agg(D,d=>d.br+'|'+d.pn).filter(o=>o.n>=30).map(o=>{const[b,p]=o.k.split('|');return{...o,b,p}});
+ tbl($('#a4'),[{k:'i',t:'المركز'},{k:'p',t:'رقم المحضر'},{k:'b',t:'الفرع'},{k:'n',t:'الأوردرات'},...P,{k:'ap',t:'متوسط التحضير',f:fmt},{k:'ar',t:'متوسط المراجعة',f:fmt}],low(pa,5));
+ const sa=agg(D,d=>d.br+'|'+SH[d.sh]).filter(o=>o.n>=30).map(o=>{const[b,s]=o.k.split('|');return{...o,b,s}});
+ tbl($('#a5'),[{k:'i',t:'المركز'},{k:'b',t:'الفرع'},{k:'s',t:'الشيفت'},...P,{k:'n',t:'الأوردرات'}],low(sa,5));
+ tbl($('#a6'),[{k:'i',t:'المركز'},{k:'k',t:'الفرع'},...P,{k:'n',t:'الأوردرات'}],low(agg(D,d=>d.br).filter(o=>o.n>=30),5));
+}
+
+let ch3,ch4,ch5;
+const VL3={id:'vl3',afterDatasetsDraw(ch){const c=ch.ctx,ds=ch.data.datasets[0].data;if(ds.length>45)return;ch.getDatasetMeta(0).data.forEach((b,j)=>{if(!ds[j])return;c.save();c.fillStyle=css('--tx');c.font='10px Tahoma';c.textAlign='center';c.fillText(ds[j].toLocaleString(),b.x,b.y-4);c.restore()})}};
+let R9=[];
+function dayData(rows){
+ const m={};rows.forEach(d=>m[d.dy]=(m[d.dy]||0)+(d.n||1));const ks=Object.keys(m).map(Number);if(!ks.length)return{days:[],m};
+ let lo=ks[0],hi=ks[0];ks.forEach(k=>{if(k<lo)lo=k;if(k>hi)hi=k});
+ const a=RNG.a!=null?RNG.a:(BND.lo||lo),b=RNG.b!=null?RNG.b:(BND.hi||hi);if(b-a<=400){lo=Math.min(lo,a);hi=Math.max(hi,b)}
+ const days=[];for(let d=lo;d<=hi;d++)days.push(d);return{days,m}}
+function hrData(rows=D){const m=agg(rows,d=>d.hr);return[...Array(24).keys()].map(k=>m.find(o=>o.k==k)||{k,n:0,pe:0,pg:0,pw:0,score:0,ap:0,ar:0})}
+const CH={};
+function mkCharts(RAx,Rx,ids){
+ if(!D.length||!$('#'+ids[0]))return;
+ const ha=Array(24).fill(0);RAx.forEach(x=>ha[x.hr]+=x.n);
+ const H=hrData(Rx),lb=H.map(o=>String(o.k).padStart(2,'0')+':00'),dd=dayData(RAx);
+ Chart.defaults.font.family='Tahoma,Arial';Chart.defaults.color=css('--mu');
+ ids.forEach(i=>{if(CH[i]){CH[i].destroy();delete CH[i]}});
+ const yt=t=>({beginAtZero:true,grid:{color:css('--bd')},title:{display:true,text:t}}),base={animation:false,responsive:true,maintainAspectRatio:false};
+ CH[ids[0]]=new Chart($('#'+ids[0]),{type:'bar',plugins:[VL3],data:{labels:lb,datasets:[{label:'عدد الأوردرات',data:ha,backgroundColor:css('--pr')}]},options:{...base,layout:{padding:{top:22}},scales:{y:yt('عدد الأوردرات'),x:{grid:{display:false}}},plugins:{legend:{display:false}}}});
+ CH[ids[1]]=new Chart($('#'+ids[1]),{type:'bar',data:{labels:lb,datasets:[['e','ممتاز','--e'],['g','جيد','--g'],['w','ضعيف','--w']].map(x=>({label:x[1],data:H.map(o=>o['p'+x[0]]||0),backgroundColor:css(x[2])}))},options:{...base,scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,max:100,grid:{color:css('--bd')},title:{display:true,text:'النسبة %'}}},plugins:{tooltip:{callbacks:{label:i=>`${i.dataset.label}: ${i.raw.toFixed(1)}%`}}}}});
+ CH[ids[2]]=new Chart($('#'+ids[2]),{type:'bar',plugins:[VL3],data:{labels:dd.days.map(d=>dts(d).slice(0,5)),datasets:[{label:'عدد الأوردرات',data:dd.days.map(d=>dd.m[d]||0),backgroundColor:css('--pr')}]},options:{...base,layout:{padding:{top:22}},scales:{y:yt('عدد الأوردرات'),x:{grid:{display:false}}},plugins:{legend:{display:false}}}});
+}
+function drawHr(){mkCharts(RA9,R9,['cv3','cv4','cv5'])}
+function drawBr(){mkCharts(RAB,RB,['cv6','cv7','cv8'])}
+const dtt=ts=>{if(ts==null)return'—';const d=new Date((ts-2209161600)*1000),p=x=>String(x).padStart(2,'0');return p(d.getUTCDate())+'/'+p(d.getUTCMonth()+1)+'/'+d.getUTCFullYear()+' '+p(d.getUTCHours())+':'+p(d.getUTCMinutes())+':'+p(d.getUTCSeconds())};
+function t11(){
+ const AL=D.concat(SUS),brs=[...new Set(AL.map(d=>d.br))].sort(),s0=$('#b11')?$('#b11').value:'',sel=brs.includes(s0)?s0:'',U=AL.filter(d=>!sel||d.br==sel),S=U.filter(d=>d.pr<=15),f=x=>x.toFixed(1);
+ const z=S.filter(d=>d.pr==0).length,inv=new Set(S.map(d=>d.br+'|'+d.pn)).size,cd=(b,s)=>`<div class="card"><b>${b}</b><span>${s}</span></div>`;
+ $('#t11').innerHTML=`<p>الفرع: <select id="b11"><option value="">كل الفروع</option>${brs.map(b=>`<option${b==sel?' selected':''}>${esc(b)}</option>`).join('')}</select></p>
+ <div class="cards">${cd(S.length.toLocaleString(),'أوردر مشبوه (تحضير 15 ثانية أو أقل)')}${cd(z.toLocaleString(),'منها تحضير صفر ثانية')}${cd(U.length?f(S.length/U.length*100)+'%':'—','نسبة المشبوه من الأوردرات')}${cd(inv.toLocaleString(),'محضر لديه أوردرات مشبوهة')}</div>
+ <div class="two"><div class="box"><h2>أقل 15 أوردر في مدة التحضير</h2><div class="scr" id="k1"></div></div><div class="box"><h2>أقل 15 أوردر في مدة المراجعة</h2><div class="scr" id="k2"></div><p class="note">للأوردرات التي لها مراجعة فقط (مدة أكبر من صفر).</p></div></div>
+ <div class="box"><h2>أقل 15 أوردر تحضيرًا فوق 15 ثانية</h2><div class="scr" id="k3"></div></div>
+ <div class="box"><h2>الأوردرات المشبوهة لكل محضر</h2><div class="scr" id="k4"></div></div>
+ <div class="box"><h2>الأوردرات المشبوهة لكل فرع</h2><div class="scr" id="k5"></div><p class="note">تعمل هذه الجداول على الأوردرات بعد قواعد الاستبعاد (الأنواع، الفترة، تحضير 4 ساعات فأكثر، مراجعة أكبر من 4 ساعات، مجموع التحضير والمراجعة 4 ساعات فأكثر، بدون نهاية تحضير) ما عدا قاعدة التحضير 15 ثانية أو أقل لأنها محل المراجعة. المشبوه: تحضير 15 ثانية أو أقل. أقل مراجعة: الأوردرات التي لها مراجعة فقط.</p></div>`;
+ $('#b11').onchange=t11;
+ const col=(t,k)=>[{k:'i',t:'#'},{k:'br',t:'الفرع'},{k:'pn',t:'رقم المحضر'},{k:'ord',t:'رقم الأوردر'},{k:'type',t:'النوع'},{k:'tm',t:'وقت البداية'},{k,t,f:fmt}];
+ const low=(k,fl)=>U.filter(fl).sort((x,y)=>x[k]-y[k]||(x.ts||0)-(y.ts||0)).slice(0,15).map((o,i)=>({...o,i:i+1,tm:dtt(o.ts)}));
+ tbl($('#k1'),col('مدة التحضير','pr'),low('pr',()=>true));tbl($('#k2'),col('مدة المراجعة','rw'),low('rw',d=>d.rw>0));tbl($('#k3'),col('مدة التحضير','pr'),low('pr',d=>d.pr>15));
+ const grp=(kf,fn)=>{const sm={},zz={};S.forEach(d=>{const k=kf(d);sm[k]=(sm[k]||0)+1;if(d.pr==0)zz[k]=(zz[k]||0)+1});return agg(U,kf).filter(o=>sm[o.k]).map(o=>({...fn(o.k),n:o.n,s:sm[o.k],z:zz[o.k]||0,pc:sm[o.k]/o.n*100}))};
+ const cs=[{k:'n',t:'إجمالي الأوردرات'},{k:'s',t:'أوردرات مشبوهة',c:'cw'},{k:'z',t:'منها صفر ثانية'},{k:'pc',t:'نسبة المشبوه',f:pc}];
+ tbl($('#k4'),[{k:'b',t:'الفرع'},{k:'p',t:'رقم المحضر'},...cs],grp(d=>d.br+'|'+d.pn,k=>{const[b,p]=k.split('|');return{b,p:isNaN(+p)?p:+p}}),'s');
+ tbl($('#k5'),[{k:'b',t:'الفرع'},...cs],grp(d=>d.br,k=>({b:k})),'s');
+}
+function t10(){
+ const brs=[...new Set(D.map(d=>d.br))].sort(),s0=$('#b10')?$('#b10').value:'',sel=brs.includes(s0)?s0:brs[0];
+ RB=D.filter(d=>d.br==sel);RAB=ALLA.filter(a=>a.br==sel);
+ const T=RB.length,g=agg(RB,()=>1)[0],rk=agg(D,d=>d.br).sort((a,b)=>b.score-a.score).findIndex(o=>o.k==sel)+1,TA=RAB.reduce((s,a)=>s+a.n,0),np=new Set(RB.map(d=>d.pn)).size,f=x=>x.toFixed(1);
+ const cd=(b,s,c)=>`<div class="card"><b class="${c||''}">${b}</b><span>${s}</span></div>`,rc=recs().find(r=>r.br==sel),cc={'أعلى من المتوسط':'ce','يحتاج تحسين':'cw','قريب من المتوسط':'cg'};
+ $('#t10').innerHTML=`<p>اختر الفرع: <select id="b10">${brs.map(b=>`<option${b==sel?' selected':''}>${esc(b)}</option>`).join('')}</select></p>
+ <div class="cards">${cd(TA.toLocaleString(),'كل أوردرات الفرع')}${cd(T.toLocaleString(),'أوردر محلل')}${cd(f(g.pe)+'%','ممتاز','ce')}${cd(f(g.pg)+'%','جيد','cg')}${cd(f(g.pw)+'%','ضعيف','cw')}${cd(fmt(g.ap),'متوسط التحضير')}${cd(fmt(g.ar),'متوسط المراجعة')}${cd(fmt(g.ap+g.ar),'متوسط التحضير + المراجعة')}${cd(np,'عدد المحضرين')}${cd(rk+' من '+brs.length,'ترتيب الفرع بالدرجة')}</div>
+ <div class="box"><h2>عدد الأوردرات في كل ساعة (كل أوردرات الفرع)</h2><div class="ch"><canvas id="cv6"></canvas></div></div>
+ <div class="box"><h2>نسبة الممتاز والجيد والضعيف في كل ساعة</h2><div class="ch"><canvas id="cv7"></canvas></div></div>
+ <div class="box"><h2>توزيع أوردرات الفرع على أيام الفترة</h2><div class="ch"><canvas id="cv8"></canvas></div></div>
+ <div class="box"><h2>أداء الشيفتات</h2><div class="scr" id="s1"></div></div>
+ <div class="box"><h2>الأداء حسب نوع الأوردر</h2><div class="scr" id="s2"></div></div>
+ <div class="box"><h2>أداء المحضرين</h2><div class="scr" id="s3"></div></div>
+ <div class="two"><div class="box"><h2>أبطأ 15 مدة تحضير</h2><div class="scr" id="s4"></div></div><div class="box"><h2>أبطأ 15 مدة مراجعة</h2><div class="scr" id="s5"></div></div></div>
+ <div class="two"><div class="box"><h2>أقل 15 أوردر في مدة التحضير</h2><div class="scr" id="s7"></div></div><div class="box"><h2>أقل 15 أوردر في مدة المراجعة</h2><div class="scr" id="s8"></div><p class="note">للأوردرات التي لها مراجعة فقط (مدة أكبر من صفر).</p></div></div>
+ <div class="box"><h2>أقل 15 أوردر تحضيرًا فوق 15 ثانية</h2><div class="scr" id="s9"></div><p class="note">تشمل جداول «أقل 15» الأوردرات المشبوهة (تحضير 15 ثانية أو أقل) بعد باقي قواعد الاستبعاد.</p></div>
+ <div class="box"><h2>الأوردرات المشبوهة (تحضير 15 ثانية أو أقل) لكل محضر</h2><div class="scr" id="s6"></div></div>
+ <div class="box"><h2>توصيات الفرع <span class="${cc[rc.lvl]}">· ${rc.lvl}</span></h2><ul>${rc.items.map(t=>`<li>${t}</li>`).join('')}</ul></div>`;
+ $('#b10').onchange=t10;
+ const mp=o=>({ty:o.k||'غير محدد',n:o.n,sh:o.n/T*100,pe:o.pe,pg:o.pg,pw:o.pw,ap:o.ap,ar:o.ar}),cols=t=>[{k:'ty',t},{k:'n',t:'عدد الأوردرات'},{k:'sh',t:'النسبة من الأوردرات',f:pc},...P,{k:'ap',t:'متوسط التحضير',f:fmt},{k:'ar',t:'متوسط المراجعة',f:fmt}];
+ tbl($('#s1'),cols('الشيفت'),agg(RB,d=>SH[d.sh]).map(mp),'pe');tbl($('#s2'),cols('النوع'),agg(RB,d=>d.type).map(mp),'n');
+ tbl($('#s3'),[{k:'p',t:'رقم المحضر'},{k:'n',t:'عدد الأوردرات'},...P,{k:'ap',t:'متوسط التحضير',f:fmt},{k:'ar',t:'متوسط المراجعة',f:fmt},{k:'e',t:'ممتاز (عدد)',c:'ce'},{k:'g',t:'جيد (عدد)',c:'cg'},{k:'w',t:'ضعيف (عدد)',c:'cw'}],agg(RB,d=>d.pn).map(o=>({...o,p:o.k})),'pe');
+ const sl=k=>[...RB].sort((a,b)=>b[k]-a[k]).slice(0,15).map((o,i)=>({...o,i:i+1,tm:dtt(o.ts)})),sc=(t,k)=>[{k:'i',t:'#'},{k:'pn',t:'رقم المحضر'},{k:'ord',t:'رقم الأوردر'},{k:'type',t:'النوع'},{k:'tm',t:'وقت البداية'},{k,t,f:fmt}];
+ tbl($('#s4'),sc('مدة التحضير','pr'),sl('pr'));tbl($('#s5'),sc('مدة المراجعة','rw'),sl('rw'));
+ const SB=SUS.filter(d=>d.br==sel),sm={},zz={},tot={};SB.forEach(d=>{sm[d.pn]=(sm[d.pn]||0)+1;if(d.pr==0)zz[d.pn]=(zz[d.pn]||0)+1});
+ RB.concat(SB).forEach(d=>tot[d.pn]=(tot[d.pn]||0)+1);
+ tbl($('#s6'),[{k:'p',t:'رقم المحضر'},{k:'n',t:'إجمالي الأوردرات'},{k:'s',t:'أوردرات مشبوهة',c:'cw'},{k:'z',t:'منها صفر ثانية'},{k:'pc',t:'نسبة المشبوه',f:pc}],Object.keys(sm).map(p=>({p:isNaN(+p)?p:+p,n:tot[p],s:sm[p],z:zz[p]||0,pc:sm[p]/tot[p]*100})),'s');
+ const UB=RB.concat(SB),lw=(k,fl)=>UB.filter(fl).sort((x,y)=>x[k]-y[k]||(x.ts||0)-(y.ts||0)).slice(0,15).map((o,i)=>({...o,i:i+1,tm:dtt(o.ts)}));
+ tbl($('#s7'),sc('مدة التحضير','pr'),lw('pr',()=>true));tbl($('#s8'),sc('مدة المراجعة','rw'),lw('rw',d=>d.rw>0));tbl($('#s9'),sc('مدة التحضير','pr'),lw('pr',d=>d.pr>15));
+ drawBr();
+}
+function t9(){
+ const f=x=>x.toFixed(1),b0=$('#b9')?$('#b9').value:'',brs=[...new Set(D.map(d=>d.br))].sort(),sel=brs.includes(b0)?b0:'',R=D.filter(d=>!sel||d.br==sel),T=R.length,RA=ALLA.filter(a=>!sel||a.br==sel),TA=RA.reduce((s,a)=>s+a.n,0);R9=R;RA9=RA;
+ const ha=Array(24).fill(0);RA.forEach(x=>ha[x.hr]+=x.n);const hv=ha.map((n,k)=>({k,n})).filter(o=>o.n>0);
+ const H=hrData(R),act=H.filter(o=>o.n>0),el=act.filter(o=>o.n>=30),hl=o=>o?String(o.k).padStart(2,'0')+':00':'—',
+  pk=[...hv].sort((a,b)=>b.n-a.n)[0],qt=[...hv].sort((a,b)=>a.n-b.n)[0],bq=[...el].sort((a,b)=>b.score-a.score)[0],wq=[...el].sort((a,b)=>a.score-b.score)[0];
+ const tt={};R.forEach(d=>{tt[d.type]=(tt[d.type]||0)+1});
+ const dd=dayData(RA),dv=dd.days.map(d=>dd.m[d]||0);let imx=0,imn=0;dv.forEach((v,i)=>{if(v>dv[imx])imx=i;if(v<dv[imn])imn=i});
+ const dinfo=dd.days.length?`فترة التحليل ${dd.days.length} يوم · متوسط الأوردرات اليومي ${f(TA/dd.days.length)} · أعلى يوم ${dts(dd.days[imx])} (${dv[imx].toLocaleString()}) · أقل يوم ${dts(dd.days[imn])} (${dv[imn].toLocaleString()})${dv.filter(v=>!v).length?' · أيام بدون أوردرات: '+dv.filter(v=>!v).length:''}`:'';
+ const types=Object.keys(tt).sort((a,b)=>tt[b]-tt[a]),mx=tt[types[0]]||1,nm=ty=>esc(ty||'غير محدد'),cd=(b,s)=>`<div class="card"><b>${b}</b><span>${s}</span></div>`;
+ $('#t9').innerHTML=`<p>الفرع: <select id="b9"><option value="">كل الفروع</option>${brs.map(b=>`<option${b==sel?' selected':''}>${esc(b)}</option>`).join('')}</select></p>
+ <div class="box"><h2>عدد الأوردرات في كل ساعة (كل الأوردرات)</h2><div class="ch"><canvas id="cv3"></canvas></div><p class="note">الساعة من وقت تاريخ البداية. يشمل كل الأوردرات في فترة التحليل، حتى المستبعدة من التقييم (الأنواع المستبعدة، وقصيرة أو طويلة التحضير، وغيرها).</p></div>
+ <div class="box"><h2>توزيع الأوردرات على أيام الفترة (كل الأوردرات)</h2><div class="ch"><canvas id="cv5"></canvas></div><p class="note">${dinfo}</p></div>
+ <h1>نسبة كل نوع من إجمالي الأوردرات</h1><div class="tc">${types.map(ty=>`<div class="tcd"><span class="t">${nm(ty)}</span><b>${f(tt[ty]/T*100)}%</b><i><u style="width:${tt[ty]/mx*100}%"></u></i><small>${tt[ty].toLocaleString()} أوردر من ${T.toLocaleString()}</small></div>`).join('')}</div>
+ <h1>تحليلات إضافية</h1><div class="cards">${cd(hl(pk),pk?`ساعة الذروة (${pk.n.toLocaleString()} أوردر، كل الأوردرات)`:'ساعة الذروة')}${cd(hl(qt),qt?`أهدأ ساعة (${qt.n.toLocaleString()} أوردر)`:'أهدأ ساعة')}${cd(hl(bq),bq?`أفضل ساعة أداء (ممتاز ${f(bq.pe)}%)`:'أفضل ساعة أداء')}${cd(hl(wq),wq?`أضعف ساعة أداء (ضعيف ${f(wq.pw)}%)`:'أضعف ساعة أداء')}</div>
+ <div class="box"><h2>نسبة الممتاز والجيد والضعيف في كل ساعة</h2><div class="ch"><canvas id="cv4"></canvas></div></div>
+ <div class="box"><h2>الأداء حسب نوع الأوردر</h2><div class="scr" id="tyt"></div></div>
+ <div class="box"><h2>الأداء حسب الشيفت</h2><div class="scr" id="sht"></div><p class="note">أفضل وأضعف ساعة أداء تُحسب للساعات التي بها 30 أوردر على الأقل.</p></div>`;
+ $('#b9').onchange=t9;
+ const cols=t=>[{k:'ty',t},{k:'n',t:'عدد الأوردرات'},{k:'sh',t:'النسبة من الأوردرات',f:pc},...P,{k:'ap',t:'متوسط التحضير',f:fmt},{k:'ar',t:'متوسط المراجعة',f:fmt}],mp=o=>({ty:o.k||'غير محدد',n:o.n,sh:o.n/T*100,pe:o.pe,pg:o.pg,pw:o.pw,ap:o.ap,ar:o.ar});
+ tbl($('#tyt'),cols('النوع'),agg(R,d=>d.type).map(mp),'n');
+ tbl($('#sht'),cols('الشيفت'),agg(R,d=>SH[d.sh]).map(mp),'n');
+ drawHr();
+}
+let chart2;
+const VL2={id:'vl2',afterDatasetsDraw(ch){const c=ch.ctx,ds=ch.data.datasets[0].data,t=ds.reduce((a,b)=>a+b,0);ch.getDatasetMeta(0).data.forEach((b,j)=>{c.save();c.fillStyle=css('--tx');c.font='11px Tahoma';c.textAlign='left';c.textBaseline='middle';c.fillText(ds[j].toLocaleString()+' ('+(ds[j]/t*100).toFixed(1)+'%)',b.x+6,b.y);c.restore()})}};
+function drawVol(){
+ if(!D.length)return;
+ const a=agg(D,d=>d.br).sort((x,y)=>y.n-x.n);
+ $('#vw').style.height=(a.length*30+60)+'px';
+ if(chart2)chart2.destroy();
+ chart2=new Chart($('#cv2'),{type:'bar',plugins:[VL2],data:{labels:a.map(o=>o.k),datasets:[{label:'عدد الأوردرات',data:a.map(o=>o.n),backgroundColor:css('--pr')}]},options:{animation:false,indexAxis:'y',responsive:true,maintainAspectRatio:false,layout:{padding:{right:120}},scales:{x:{grid:{color:css('--bd')},title:{display:true,text:'عدد الأوردرات'}},y:{grid:{display:false}}},plugins:{legend:{display:false}}}});
+}
+const VL={id:'vl',afterDatasetsDraw(ch){const c=ch.ctx,rot=ch.data.labels.length*ch.data.datasets.length>30;
+ ch.data.datasets.forEach((d,i)=>ch.getDatasetMeta(i).data.forEach((b,j)=>{c.save();c.fillStyle=css('--tx');c.font='11px Tahoma';c.translate(b.x,b.y-4);if(rot){c.rotate(-Math.PI/2);c.textAlign='left';c.textBaseline='middle'}else c.textAlign='center';c.fillText(d.data[j]+'%',0,0);c.restore()}))}};
+function drawChart(){
+ if(!D.length)return;
+ let a=agg(D,d=>d.br),sel=['e','g','w'].filter(k=>$('#c_'+k).checked);if(!sel.length)sel=['e','g','w'];
+ a.sort((x,y)=>y['p'+sel[0]]-x['p'+sel[0]]);
+ const ds=[['e','ممتاز','--e'],['g','جيد','--g'],['w','ضعيف','--w']].filter(x=>sel.includes(x[0])).map(x=>({label:x[1],data:a.map(o=>+o['p'+x[0]].toFixed(1)),backgroundColor:css(x[2])}));
+ if(chart)chart.destroy();
+ Chart.defaults.font.family='Tahoma,Arial';Chart.defaults.color=css('--mu');
+ chart=new Chart($('#cv'),{plugins:[VL],type:'bar',data:{labels:a.map(o=>o.k),datasets:ds},options:{animation:false,layout:{padding:{top:36}},responsive:true,maintainAspectRatio:false,scales:{y:{max:100,title:{display:true,text:'النسبة %'},grid:{color:css('--bd')}},x:{grid:{display:false}}},plugins:{tooltip:{rtl:true,callbacks:{label:i=>`${i.dataset.label}: ${i.raw}%`}}}}});
+}
+['e','g','w'].forEach(k=>$('#c_'+k).onchange=drawChart);
+
+function t3(){
+ const b=$('#b3').value,r=D.filter(d=>!b||d.br==b);
+ const cols=k=>[{k:'i',t:'#'},{k:'br',t:'الفرع'},{k:'pn',t:'رقم المحضر'},{k:'ord',t:'رقم الأوردر'},{k:'type',t:'النوع'},{k:k,t:k=='pr'?'مدة التحضير':'مدة المراجعة',f:fmt}];
+ const tp=k=>[...r].sort((x,y)=>y[k]-x[k]).slice(0,15).map((o,i)=>({...o,i:i+1}));
+ tbl($('#tp'),cols('pr'),tp('pr'));tbl($('#tr'),cols('rw'),tp('rw'));
+}
+function t4(){
+ const b=$('#b4').value,brs=b?[b]:[...new Set(D.map(d=>d.br))].sort(),a=agg(D,d=>d.br+'|'+SH[d.sh]),rows=[];
+ brs.forEach(br=>SH.forEach(s=>{const o=a.find(x=>x.k==br+'|'+s)||{pe:0,pg:0,pw:0,n:0};rows.push({br,s,pe:o.pe,pg:o.pg,pw:o.pw,n:o.n,ap:o.ap||0,ar:o.ar||0})}));
+ tbl($('#ts'),[{k:'br',t:'الفرع'},{k:'s',t:'اسم الشيفت'},...P.map(p=>({...p,t:'نسبة '+p.t})),{k:'n',t:'عدد الأوردرات'},{k:'ap',t:'متوسط التحضير',f:fmt},{k:'ar',t:'متوسط المراجعة',f:fmt}],rows,'pe');
+}
+function t5(){
+ const a=agg(D,d=>d.br).map(o=>({br:o.k,n:o.n,pe:o.pe,pg:o.pg,pw:o.pw,ap:o.ap,ar:o.ar,at:o.ap+o.ar})).sort((x,y)=>x.at-y.at);
+ tbl($('#tm'),[{k:'br',t:'الفرع'},{k:'n',t:'عدد الأوردرات'},...P,{k:'ap',t:'متوسط وقت التحضير',f:fmt},{k:'ar',t:'متوسط وقت المراجعة',f:fmt},{k:'at',t:'متوسط التحضير + المراجعة',f:fmt}],a);
+}
+let G6=[1,1,1];
+function t6(){
+ const brs=[...new Set(D.map(d=>d.br))].sort(),s0=$('#b6')?$('#b6').value:'',sel=brs.includes(s0)?s0:'';
+ const a=agg(D.filter(d=>!sel||d.br==sel),d=>d.br+'|'+d.pn).map(o=>{const[b,p]=o.k.split('|');return{b,p:isNaN(+p)?p:+p,n:o.n,pe:o.pe,pg:o.pg,pw:o.pw,ap:o.ap,ar:o.ar,at:o.ap+o.ar,e:o.e,g:o.g,w:o.w}}).sort((x,y)=>y.n-x.n||y.pe-x.pe);
+ const sz=Math.ceil(a.length/3),parts=[a.slice(0,sz),a.slice(sz,2*sz),a.slice(2*sz)].filter(x=>x.length),nm=parts.length==3?['الأكثر أوردرات','متوسطو الأوردرات','الأقل أوردرات']:parts.length==2?['الأكثر أوردرات','الأقل أوردرات']:['الأكثر أوردرات'];
+ const on=parts.map((g,i)=>G6[i]!==0);if(!on.some(Boolean))on.fill(true);
+ const rows=parts.flatMap((g,i)=>on[i]?g.map(o=>({...o,fq:nm[i]})):[]);
+ $('#t5').innerHTML='<p>الفرع: <select id="b6"><option value="">كل الفروع</option>'+brs.map(b=>`<option${b==sel?' selected':''}>${esc(b)}</option>`).join('')+'</select></p>'+
+  `<div class="tgl">${parts.map((g,i)=>`<button data-i="${i}" class="${on[i]?'on':''}">${nm[i]} (${g.length} محضر · ${g[g.length-1].n.toLocaleString()}–${g[0].n.toLocaleString()} أوردر)</button>`).join('')}</div>`+
+  `<div class="box"><h2>مقارنة المحضرين <span class="note">(${rows.length} محضر)</span></h2><div class="scr" id="tpr"></div><p class="note">المحضرون مرتبون بعدد الأوردرات ومقسّمون إلى 3 فئات متساوية تقريبًا. اضغط على فئة لإظهارها أو إخفائها (الكل معًا أو فئة واحدة)، والجدول مرتب بنسبة الممتاز تنازليًا ويمكن ترتيب أي عمود. الأوردرات الصحيحة فقط، والمحضر مميّز برقمه + فرعه.</p></div>`;
+ $('#b6').onchange=t6;
+ $('#t5').querySelector('.tgl').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;if(on[i]&&on.filter(Boolean).length==1)return;G6[i]=on[i]?0:1;t6()};
+ tbl($('#tpr'),[{k:'fq',t:'الفئة'},{k:'b',t:'الفرع'},{k:'p',t:'رقم المحضر'},{k:'n',t:'عدد الأوردرات'},...P,{k:'ap',t:'متوسط التحضير',f:fmt},{k:'ar',t:'متوسط المراجعة',f:fmt},{k:'at',t:'متوسط التحضير + المراجعة',f:fmt},{k:'e',t:'ممتاز (عدد)',c:'ce'},{k:'g',t:'جيد (عدد)',c:'cg'},{k:'w',t:'ضعيف (عدد)',c:'cw'}],rows,'pe');
+}
+function per(){
+ const ds=[...new Set(D.map(d=>d.dy))].sort((a,b)=>a-b),segs=[],gaps=[];
+ ds.forEach((d,i)=>{if(i&&d-ds[i-1]==1)segs[segs.length-1].b=d;else{if(i)gaps.push({a:ds[i-1]+1,b:d-1});segs.push({a:d,b:d})}});
+ segs.forEach(s=>s.n=s.b-s.a+1);gaps.forEach(g=>g.n=g.b-g.a+1);
+ const on=FILES.filter(f=>f.on&&f.days.length),ov=[];
+ for(let i=0;i<on.length;i++)for(let j=i+1;j<on.length;j++){const a=Math.max(on[i].days[0],on[j].days[0]),b=Math.min(on[i].days[on[i].days.length-1],on[j].days[on[j].days.length-1]);if(a<=b)ov.push({a,b,x:on[i].name,y:on[j].name})}
+ return{segs,gaps,ov}}
+function perBox(){
+ const r=per(),rg=(a,b)=>a==b?dts(a):`من ${dts(a)} إلى ${dts(b)}`;
+ return `<div class="box"><h2>الفترات المحللة</h2><ul>${r.segs.map(s=>`<li>${rg(s.a,s.b)} <span class="note">(${s.n} يوم)</span></li>`).join('')}</ul>${r.gaps.length?`<p class="cw"><b>تنبيه: الفترات غير متصلة.</b> أيام بدون أي أوردر: ${r.gaps.map(g=>rg(g.a,g.b)+' ('+g.n+' يوم)').join('، ')}. النتائج الكلية تجمع الفترات المنفصلة معًا.</p>`:'<p class="ce">الفترة متصلة (كل أيامها فيها أوردرات).</p>'}${r.ov.length?`<p class="cg">تنبيه: تداخل في الفترة بين ملفات: ${r.ov.map(o=>`${esc(o.x)} و${esc(o.y)} (${rg(o.a,o.b)})`).join('، ')}. تم حذف الأوردرات المكررة حسب المسلسل.</p>`:''}<p class="note">الفترة محسوبة من تاريخ البداية للأوردرات المحللة.</p></div>`}
+function recs(){
+ const T=agg(D,()=>1)[0],ov={pe:T.pe,pw:T.pw,ap:T.ap,ar:T.ar,sc:T.score},f=x=>x.toFixed(1),EC={};
+ D.forEach(d=>{if(d.type=='خطأ_تحضير')EC[d.br]=(EC[d.br]||0)+1});const eov=Object.values(EC).reduce((a,b)=>a+b,0)/D.length*100;
+ const pst=agg(D,d=>d.br+'|'+d.pn).filter(o=>o.n>=20),sst=agg(D,d=>d.br+'|'+SH[d.sh]).filter(o=>o.n>=30);
+ return agg(D,d=>d.br).map(o=>{
+  const it=[],ps=pst.filter(p=>p.k.startsWith(o.k+'|')).map(p=>({...p,id:p.k.split('|')[1]})),ss=sst.filter(s=>s.k.startsWith(o.k+'|')).map(s=>({...s,nm:s.k.split('|')[1]}));
+  const lvl=o.score>=ov.sc+3?'أعلى من المتوسط':o.score<=ov.sc-3?'يحتاج تحسين':'قريب من المتوسط',dpw=o.pw-ov.pw;
+  if(dpw>=3)it.push(`نسبة الأوردرات الضعيفة (${f(o.pw)}%) أعلى من المتوسط العام بحوالي ${f(dpw)} نقطة. ابدأ بمراجعة الأوردرات التي تتجاوز 9 دقائق وحدّد أسبابها (نقص أصناف، ازدحام، تأخر المراجعة).`);
+  if(o.ap>ov.ap*1.15)it.push(`متوسط وقت التحضير (${fmt(o.ap)}) أعلى من المتوسط العام (${fmt(ov.ap)}). راجع ترتيب الأرفف وقرّب الأصناف الأكثر طلبًا من منطقة التحضير، وتأكد من توفر الأصناف الشائعة.`);
+  if(o.ar>ov.ar*1.15&&o.ar>20)it.push(`متوسط وقت المراجعة (${fmt(o.ar)}) أعلى من المتوسط العام (${fmt(ov.ar)}). زوّد عدد المراجعين وقت الذروة، وتجنّب تراكم الأوردرات في انتظار المراجعة.`);
+  const ws=ss.filter(s=>s.pw>=ov.pw+3).sort((a,b)=>b.pw-a.pw)[0];
+  if(ws)it.push(`شيفت ${ws.nm} هو الأضعف (ضعيف ${f(ws.pw)}%). أعد توزيع العمالة أو أضف دعمًا في هذا الشيفت، وراجع مستوى الازدحام فيه.`);
+  const wp=ps.filter(p=>p.pw>=Math.max(15,ov.pw*1.5)).sort((a,b)=>b.pw-a.pw).slice(0,3);
+  if(wp.length)it.push(`تابع وأعد تدريب المحضرين: ${wp.map(p=>`رقم ${p.id} (ضعيف ${f(p.pw)}%)`).join('، ')}.`);
+  const bp=ps.filter(p=>p.pe>=ov.pe).sort((a,b)=>b.pe-a.pe).slice(0,2);
+  if(bp.length&&o.pe>=ov.pe)it.push(`استفد من خبرة المحضرين ${bp.map(p=>`رقم ${p.id} (ممتاز ${f(p.pe)}%)`).join(' و')} في تدريب زملائهم ونقل أسلوب عملهم.`);
+  const ec=EC[o.k]||0,e=ec/o.n*100;
+  if(o.n>=100&&eov>0){
+   if(e>=eov*1.5)it.push(`نسبة أخطاء التحضير (${f(e)}% — ${ec} خطأ) أعلى من المتوسط العام (${f(eov)}%) بمرة ونصف أو أكثر. راجع أسباب الأخطاء، وفعّل مراجعة الأوردر قبل التسليم، ودرّب المحضرين الأكثر أخطاءً، وانتبه للأصناف المتشابهة.`);
+   else if(e<=eov*.5)it.push(`نسبة أخطاء التحضير (${f(e)}% — ${ec} خطأ) أقل من نصف المتوسط العام (${f(eov)}%). هذا لا يعني بالضرورة جودة أعلى، فقد يدل على تهاون في تسجيل الأخطاء. اطلب من المسؤول مراجعة عينة من الأوردرات والتأكد من تسجيل كل خطأ.`)}
+  if(lvl=='أعلى من المتوسط')it.push('الأداء أعلى من المتوسط العام. حافظ على أسلوب العمل الحالي وتابع الأرقام بشكل دوري.');
+  if(!it.length)it.push('لا توجد نقاط ضعف بارزة مقارنة بالمتوسط العام. ركّز على رفع نسبة الممتاز بتقليل زمن التحضير والمراجعة.');
+  if(o.n<100)it.push(`عدد الأوردرات المحللة قليل (${o.n}) فالنتائج تقريبية. يُفضّل مراجعة بيانات أكبر قبل اتخاذ قرارات.`);
+  return{br:o.k,n:o.n,lvl,score:o.score,items:it,sum:`ممتاز ${f(o.pe)}% · جيد ${f(o.pg)}% · ضعيف ${f(o.pw)}% | متوسط التحضير ${fmt(o.ap)} · المراجعة ${fmt(o.ar)} (المتوسط العام: ممتاز ${f(ov.pe)}% · ضعيف ${f(ov.pw)}%) | أخطاء التحضير ${f(e)}% (المتوسط العام ${f(eov)}%)`}});
+}
+function t7(){
+ const R=recs().sort((a,b)=>a.score-b.score),brs=R.map(r=>r.br).sort(),s0=$('#b7')?$('#b7').value:'',sel=brs.includes(s0)?s0:'',cls={'أعلى من المتوسط':'ce','يحتاج تحسين':'cw','قريب من المتوسط':'cg'};
+ $('#t7').innerHTML='<p>الفرع: <select id="b7"><option value="">كل الفروع</option>'+brs.map(b=>`<option${b==sel?' selected':''}>${esc(b)}</option>`).join('')+'</select></p><p class="note">معنى التقييم: <b class="ce">أعلى من المتوسط</b> = درجة الفرع (ممتاز % + جيد % ÷ 2) أعلى من المتوسط العام بـ3 نقاط أو أكثر · <b class="cg">قريب من المتوسط</b> = الفرق عن المتوسط العام أقل من 3 نقاط زيادة أو نقصانًا · <b class="cw">يحتاج تحسين</b> = أقل من المتوسط العام بـ3 نقاط أو أكثر.</p>'+
+  R.filter(r=>!sel||r.br==sel).map(r=>`<div class="box"><h2>${esc(r.br)} <span class="${cls[r.lvl]}">· ${r.lvl}</span> <span class="note">(${r.n.toLocaleString()} أوردر)</span></h2><p class="note">${r.sum}</p><ul>${r.items.map(t=>`<li>${t}</li>`).join('')}</ul></div>`).join('')+
+  '<p class="note">التوصيات مولّدة تلقائيًا من البيانات بمقارنة كل فرع بالمتوسط العام (الأوردرات الصحيحة فقط)، وهي استرشادية. الفروع مرتبة من الأحوج للتحسين.</p>';
+ $('#b7').onchange=t7;
+}
+$('#b3').onchange=t3;$('#b4').onchange=t4;
+
+let RNG={a:null,b:null},BND={lo:0,hi:0};
+const iso=s=>new Date(Math.round((s-25569)*864e5)).toISOString().slice(0,10),fromIso=v=>v?Math.round(Date.parse(v+'T00:00:00Z')/864e5+25569):null;
+function setRange(){
+ const ds=FILES.filter(f=>f.on).flatMap(f=>f.days);if(!ds.length){$('#rg').hidden=true;return}
+ const lo=Math.min(...ds),hi=Math.max(...ds);BND={lo,hi};
+ if(RNG.a!=null&&(RNG.a<lo||RNG.a>hi))RNG.a=null;if(RNG.b!=null&&(RNG.b<lo||RNG.b>hi))RNG.b=null;
+ const d1=$('#d1'),d2=$('#d2');d1.min=d2.min=iso(lo);d1.max=d2.max=iso(hi);d1.value=iso(RNG.a??lo);d2.value=iso(RNG.b??hi);$('#rg').hidden=false}
+function rgInfo(){const a=RNG.a!=null,b=RNG.b!=null;$('#rgs').textContent=a||b?`التحليل ${a?'من '+dts(RNG.a):''} ${b?'إلى '+dts(RNG.b):''} — تم استبعاد ${X.ex.date.toLocaleString()} أوردر خارج الفترة`:'  يشمل كل فترة الملفات'}
+function onRg(){const a=fromIso($('#d1').value),b=fromIso($('#d2').value);
+ if(a!=null&&b!=null&&a>b){$('#rgs').textContent='تاريخ البداية بعد تاريخ النهاية';return}
+ RNG={a:a==BND.lo?null:a,b:b==BND.hi?null:b};analyze()}
+$('#d1').onchange=onRg;$('#d2').onchange=onRg;$('#dr').onclick=()=>{RNG={a:null,b:null};analyze()};
+function renderFiles(){$('#fl').innerHTML=FILES.map((f,i)=>f.snap?`<div class="fr"><label>📎 ${esc(f.name)}</label><span class="note">${f.n.toLocaleString()} أوردر · ${f.days.length?dts(f.days[0])+' إلى '+dts(f.days[f.days.length-1]):'بدون تاريخ'}</span></div>`:`<div class="fr"><label><input type="checkbox" data-i="${i}" ${f.on?'checked':''}> ${esc(f.name)}</label><span class="note">${f.rows.length.toLocaleString()} أوردر · ${f.days.length?dts(f.days[0])+' إلى '+dts(f.days[f.days.length-1]):'بدون تاريخ'}</span><button data-x="${i}">✕ حذف</button></div>`).join('')}
+$('#fl').onchange=e=>{const i=e.target.dataset.i;if(i!=null){FILES[i].on=e.target.checked;analyze()}};
+$('#fl').onclick=e=>{const i=e.target.dataset.x;if(i!=null){FILES.splice(i,1);analyze()}};
+function clearAll(){D=[];['#t1','#t5','#t7','#t9','#t10','#t11'].forEach(s=>$(s).innerHTML='<div class="note">ارفع شيت للبدء</div>');$('#tm').innerHTML='';['#b3','#b4'].forEach(s=>$(s).innerHTML='<option value="">كل الفروع</option>');
+ t3();t4();if(chart){chart.destroy();chart=null}if(chart2){chart2.destroy();chart2=null}Object.values(CH).forEach(c=>c.destroy());for(const k in CH)delete CH[k];$('#ex').hidden=true;$('#rg').hidden=true;$('#home').hidden=true;$('#app').hidden=true;$('#st').textContent=FILES.length?'كل الملفات مستبعدة من التحليل':'لم يتم رفع أي ملف بعد'}
+
+const msg=t=>$('#exs').textContent=t;
+async function save(name,data){const dl=window.claude?await claude.use('downloads'):null;if(!dl){const bl=new Blob([data]),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=name;document.body.appendChild(a);a.click();a.remove();msg('تم تنزيل الملف');return}
+ try{await dl.save({filename:name,data});msg('تم الحفظ')}catch(e){msg(e&&e.code=='declined'?'تم إلغاء الحفظ':'تعذّر الحفظ ('+(e&&e.code||'')+')')}}
+function exX(){
+ const wb=XLSX.utils.book_new(),r1=x=>+x.toFixed(1),ad=(n,rows)=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),n);
+ const base=o=>({'عدد الأوردرات':o.n,'ممتاز %':r1(o.pe),'جيد %':r1(o.pg),'ضعيف %':r1(o.pw),'متوسط التحضير':fmt(o.ap),'متوسط المراجعة':fmt(o.ar),'متوسط التحضير + المراجعة':fmt(o.ap+o.ar)});
+ ad('الفروع',agg(D,d=>d.br).map(o=>({'الفرع':o.k,...base(o)})));
+ ad('الشيفتات',agg(D,d=>d.br+'|'+SH[d.sh]).map(o=>{const[b,s]=o.k.split('|');return{'الفرع':b,'الشيفت':s,...base(o)}}));
+ ad('المحضرين',agg(D,d=>d.br+'|'+d.pn).map(o=>{const[b,p]=o.k.split('|');return{'الفرع':b,'رقم المحضر':p,...base(o),'ممتاز (عدد)':o.e,'جيد (عدد)':o.g,'ضعيف (عدد)':o.w}}));
+ if($('#ix').checked)ad('الأوردرات المحللة',D.map(d=>({'الفرع':d.br,'رقم المحضر':d.pn,'رقم الأوردر':d.ord,'النوع':d.type,'الشيفت':SH[d.sh],'مدة التحضير':fmt(d.pr),'مدة المراجعة':fmt(d.rw),'الإجمالي':fmt(d.pr+d.rw),'التقييم':cl(d.c)})));
+ ad('التوصيات',recs().flatMap(r=>r.items.map(t=>({'الفرع':r.br,'التقييم':r.lvl,'التوصية':t}))));
+ ad('الأوردرات حسب الساعة',hrData().map(o=>({'الساعة':String(o.k).padStart(2,'0')+':00','كل الأوردرات':ALLA.filter(a=>a.hr==o.k).reduce((s,a)=>s+a.n,0),'عدد الأوردرات المحللة':o.n,'ممتاز %':r1(o.pe||0),'جيد %':r1(o.pg||0),'ضعيف %':r1(o.pw||0)})));
+ if(SUS.length)ad('مراجعة التلاعبات',SUS.map(d=>({'الفرع':d.br,'رقم المحضر':d.pn,'رقم الأوردر':d.ord,'النوع':d.type,'وقت البداية':dtt(d.ts),'مدة التحضير (ث)':Math.round(d.pr),'مدة المراجعة (ث)':Math.round(d.rw)})));
+ {const r=per();ad('الفترات',[...r.segs.map(s=>({'النوع':'فترة محللة','من':dts(s.a),'إلى':dts(s.b),'عدد الأيام':s.n})),...r.gaps.map(g=>({'النوع':'فراغ بدون أوردرات','من':dts(g.a),'إلى':dts(g.b),'عدد الأيام':g.n}))])}
+ const x=X.ex;ad('المستبعد',[['أنواع مستبعدة',x.type],['تحضير 15 ثانية أو أقل',x.short],['تحضير 4 ساعات أو أكثر',x.long],['بدون نهاية تحضير',x.open],['مراجعة أكبر من 4 ساعات',x.rev],['تحضير + مراجعة 4 ساعات أو أكثر',x.sum||0],['خارج الفترة المحددة',x.date]].map(a=>({'السبب':a[0],'العدد':a[1]})));
+ save('تحليل_المحضرين_'+fn()+'.xlsx',XLSX.write(wb,{type:'array',bookType:'xlsx'}));
+}
+const TABS=[['t1','النتيجة الكلية'],['t2','مقارنة الفروع'],['t3','أعلى 15 أوردر'],['t4','الشيفتات'],['t5','مقارنة المحضرين'],['t7','التوصيات'],['t9','تقارير متنوعة'],['t10','تحليلات الفرع الواحد'],['t11','مراجعة التلاعبات'],['t8','شرح القواعد']];
+function grp(id){
+ const s=$('#'+id),bl=[];[...s.children].forEach(c=>c.classList.contains('two')?bl.push(...c.children):bl.push(c));
+ if(id=='t7')return[{label:'توصيات الفروع',els:bl}];
+ const G=[];let pend=[];
+ bl.forEach((b,i)=>{
+  const h2=b.querySelector('h2'),pv=bl[i-1],cs=b.classList.contains('cards')||b.classList.contains('tc');
+  const lbl=h2?h2.textContent.trim():cs?(pv&&pv.tagName=='H1'?pv.textContent.trim():'المربعات الملخصة'):null;
+  if(lbl){G.push({label:lbl,els:[...pend,b]});pend=[]}
+  else if(b.tagName=='H1'||!G.length)pend.push(b);
+  else if(i==bl.length-1&&b.tagName=='P')G.push({label:'ملاحظات',els:[b]});
+  else G[G.length-1].els.push(b)});
+ if(pend.length&&G.length)G[G.length-1].els.push(...pend);
+ return G}
+function pdfDlg(){
+ const data=TABS.filter(t=>$('#'+t[0])).map(([id,nm])=>({id,nm,G:grp(id)})).filter(d=>d.G.length),ov=document.createElement('div');
+ ov.style.cssText='position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px';
+ ov.innerHTML=`<div class="dg" style="background:var(--card);color:var(--tx);border-radius:14px;max-width:560px;width:100%;max-height:85vh;display:flex;flex-direction:column"><div style="padding:14px 18px;border-bottom:1px solid var(--bd)"><b>اختر التقارير المراد طباعتها في PDF</b><div style="margin-top:8px"><button data-a="all">تحديد الكل</button> <button data-a="none">إلغاء الكل</button></div></div>
+ <div style="overflow:auto;padding:10px 18px">${data.map((d,i)=>`<div style="margin-bottom:8px"><label><b><input type="checkbox" data-t="${i}" ${d.id=='t8'?'':'checked'}> ${d.nm}</b></label><div class="pg">${d.G.map((g,j)=>`<label><input type="checkbox" data-t="${i}" data-g="${j}" ${d.id=='t8'?'':'checked'}> ${esc(g.label)}</label>`).join('')}</div></div>`).join('')}</div>
+ <div style="padding:12px 18px;border-top:1px solid var(--bd)"><button class="pgo" data-a="go">إنشاء PDF</button> <button data-a="x">إلغاء</button></div></div>`;
+ document.body.appendChild(ov);
+ const all=()=>[...ov.querySelectorAll('input')];
+ ov.onchange=e=>{const t=e.target.dataset.t;if(e.target.dataset.g==null)all().filter(x=>x.dataset.t==t&&x.dataset.g!=null).forEach(x=>x.checked=e.target.checked);else{const k=all().filter(x=>x.dataset.t==t&&x.dataset.g!=null);all().find(x=>x.dataset.t==t&&x.dataset.g==null).checked=k.some(x=>x.checked)}};
+ ov.onclick=e=>{const a=e.target.dataset.a;if(!a)return;
+  if(a=='all'||a=='none')all().forEach(x=>x.checked=a=='all');
+  else if(a=='x')ov.remove();
+  else{const sel=data.map((d,i)=>({id:d.id,groups:d.G.filter((g,j)=>all().find(x=>x.dataset.t==i&&x.dataset.g==j).checked)})).filter(s=>s.groups.length);
+   if(!sel.length){msg('اختر تقريرًا واحدًا على الأقل');return}
+   ov.remove();exP2(sel)}}}
+async function exP2(sel){
+ const ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--pr)';ov.textContent='جاري تجهيز PDF ...';document.body.appendChild(ov);
+ const cur=document.querySelector('section.on');scrollTo(0,0);let out=null;
+ try{
+  const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:'pt',format:'a4',orientation:'landscape'}),W=pdf.internal.pageSize.getWidth(),H=pdf.internal.pageSize.getHeight(),M=20,w=W-2*M,mh=H-2*M;
+  const bg=css('--bg'),rgb=[1,3,5].map(i=>parseInt(bg.slice(i,i+2),16));let first=true,y=M;
+  const newPage=()=>{if(first)first=false;else pdf.addPage();pdf.setFillColor(...rgb);pdf.rect(0,0,W,H,'F');y=M};
+  const shot=(el,ww)=>html2canvas(el,{scale:1.5,backgroundColor:bg,windowWidth:ww});
+  const put=(c,px)=>{const k=Math.min(w/px,1.15);let iw=px*k,ih=c.height/1.5*k;if(ih>mh){iw*=mh/ih;ih=mh}if(y+ih>H-M&&y>M)newPage();pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',M,y,iw,ih);y+=ih+8};
+  const mk=b=>{const W2=Math.max(b.querySelector('table').scrollWidth,700)+32,wr=document.createElement('div');wr.style.cssText=`position:absolute;left:0;top:0;width:${W2}px;background:${bg}`;const cl=b.cloneNode(true);cl.style.margin='0';cl.querySelector('.scr').style.overflow='visible';wr.appendChild(cl);document.body.appendChild(wr);return{wr,cl,W2}};
+  const tpart=async b=>{
+   const m=mk(b),rs=[...m.cl.querySelector('tbody').children],r0=m.wr.getBoundingClientRect().top,top=rs[0].getBoundingClientRect().top-r0,hs=rs.map(r=>r.getBoundingClientRect().height),
+    pad=m.wr.offsetHeight-(rs[rs.length-1].getBoundingClientRect().bottom-r0),k=Math.min(w/m.W2,1.15),cap=mh/k,cap1=(H-M-y)/k,g=[];
+   m.wr.remove();
+   let np=false,lim=cap1;if(top+pad+hs[0]>cap1){np=true;lim=cap}
+   for(let i=0;i<rs.length;){let j=i,s=top+pad;while(j<rs.length&&(j==i||s+hs[j]<=lim)){s+=hs[j];j++}g.push([i,j]);i=j;lim=cap}
+   const res=[];
+   for(const[a,z]of g){const n=mk(b);[...n.cl.querySelector('tbody').children].forEach((r,i)=>{if(i<a||i>=z)r.remove()});
+    res.push({c:await shot(n.wr,n.W2+60),px:n.W2});n.wr.remove()}
+   res.np=np;return res};
+  for(const {id,groups} of sel){
+   const s=$('#'+id);document.querySelectorAll('section').forEach(x=>x.classList.remove('on'));s.classList.add('on');if(id=='t2'){drawChart();drawVol()}if(id=='t9')drawHr();if(id=='t10')drawBr();
+   await new Promise(r=>setTimeout(r,300));newPage();
+   const bl=groups.flatMap(g=>g.els);
+   for(const b of bl){if(!b.offsetHeight)continue;
+    const ps=b.querySelector('.scr table')?await tpart(b):[{c:await shot(b),px:b.offsetWidth}];
+    if(ps.np)newPage();ps.forEach(p=>put(p.c,p.px))}
+  }
+  out=pdf.output('arraybuffer');
+ }catch(e){msg('تعذّر إنشاء PDF')}
+ document.querySelectorAll('section').forEach(x=>x.classList.remove('on'));cur.classList.add('on');ov.remove();
+ if(out)await save('تحليل_المحضرين_'+fn()+'.pdf',out);
+}
+$('#bx').onclick=exX;$('#bp').onclick=pdfDlg;$('#bs').onclick=exS;
+async function exS(){
+ if(!D.length)return;
+ msg('جاري تجهيز النسخة ...');await new Promise(r=>setTimeout(r,30));
+ const bl=[],bi={},tl=[],ti={};
+ const rows=D.map(d=>[bi[d.br]??(bi[d.br]=bl.push(d.br)-1),d.pn,d.ord,ti[d.type]??(ti[d.type]=tl.push(d.type)-1),+d.pr.toFixed(1),+d.rw.toFixed(1),d.c,d.sh,d.hr,d.dy,d.ts]);
+ const snap={v:1,at:Date.now(),br:bl,grp:GRP.map,scopeName:SN(),ty:tl,rows,sus:SUS.map(d=>[bi[d.br]??(bi[d.br]=bl.push(d.br)-1),d.pn,d.ord,ti[d.type]??(ti[d.type]=tl.push(d.type)-1),+d.pr.toFixed(1),+d.rw.toFixed(1),d.ts]),all:ALLA.map(a=>[bi[a.br]??(bi[a.br]=bl.push(a.br)-1),a.dy,a.hr,a.n]),ex:X.ex,total:X.total,rng:RNG,files:FILES.filter(f=>f.on).map(f=>({name:f.name,n:f.snap?f.n:f.rows.length,days:f.days}))};
+ const c=document.documentElement.cloneNode(true),q=s=>c.querySelector(s);
+ c.querySelectorAll('#snap').forEach(x=>x.remove());
+ c.querySelectorAll('canvas').forEach(k=>{const n=document.createElement('canvas');n.id=k.id;k.replaceWith(n)});
+ ['#t1','#t5','#t7','#t9','#t10','#t11'].forEach(s=>q(s).innerHTML='<div class="note">ارفع شيت للبدء</div>');
+ ['#fl','#tm','#tp','#tr','#ts'].forEach(s=>{const e=q(s);if(e)e.innerHTML=''});
+ ['#b3','#b4'].forEach(s=>q(s).innerHTML='<option value="">كل الفروع</option>');q('#home').hidden=true;q('#home').innerHTML='';q('#app').hidden=true;q('#sb').innerHTML='';
+ const sn=document.createElement('script');sn.id='snap';sn.type='application/json';sn.textContent=JSON.stringify(snap).replace(/</g,'\\u003c');
+ q('body').prepend(sn);
+ await save('تحليل_المحضرين_نسخة_'+fn()+'_'+new Date().toISOString().slice(0,10)+'.html',new Blob(['<!DOCTYPE html>\n'+c.outerHTML],{type:'text/html'}));
+}
+{const el=document.getElementById('snap');if(el){SNAP=JSON.parse(el.textContent);analyze()}}
+</script>
+</body>
+</html>
